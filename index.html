@@ -8,12 +8,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Discover Your Talent – 1 分鐘測出你的職場天賦原型" />
   <meta property="og:description" content="你不是不夠好，只是還沒找到對的位置！立即解鎖你的專屬天賦光譜，報名 12/27 Premium & BID Toastmasters 工作坊。" />
-  <meta property="og:image" content="https://dorahs71.github.io/20261227_open_house/四大類人格.jpg" />
+  <meta property="og:image" content="https://dorahs71.github.io/20261227_open_house/results.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="765" />
   <meta property="og:url" content="https://dorahs71.github.io/20261227_open_house/" />
+  <link rel="preload" href="./four.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="./logo.webp" as="image" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" href="./四大類人格.jpg" as="image" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root {
       --tm-blue: #004C97; --tm-blue-dark: #003570; --tm-blue-light: #E3F2FD;
@@ -43,7 +47,7 @@
     }
     .container { width: 100%; max-width: 580px; position: relative; z-index: 1; }
     .top-bar { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-    .tm-logo { width: clamp(104px, min(28vw, 15vh), 136px); height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12)); margin-bottom: 2px; }
+    .tm-logo { display: block; width: clamp(104px, min(28vw, 15vh), 136px); height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12)); margin-bottom: 2px; }
     .badge-host {
       display: inline-flex; align-items: center; padding: 8px min(3.2vw, 18px);
       border-radius: 999px; margin-bottom: 16px; white-space: nowrap;
@@ -389,7 +393,7 @@
   </button>
   <div class="container">
     <div class="top-bar">
-      <img src="./logo.png" alt="Toastmasters International" class="tm-logo">
+      <img src="./logo.webp" width="408" height="349" alt="Toastmasters International" class="tm-logo">
       <div class="badge-host">Division A • Open House <span data-i18n="host">Premium + BID 主辦</span></div>
     </div>
     <div class="card">
@@ -398,7 +402,7 @@
         <p class="hero-subtitle" data-i18n="subtitle">找到天賦・找到定位・活出你的志業</p>
         <div class="hook-box">
           <figure class="talent-preview" data-i18n-aria="roles" aria-label="四大職場天賦原型">
-            <img class="talent-illustration" src="./four.jpg" width="1000" height="1000" alt="">
+            <img class="talent-illustration" src="./four.webp" width="1000" height="1000" fetchpriority="high" alt="">
             <span class="role-name role-a" lang="zh-TW">策略領航員</span>
             <span class="role-name role-b" lang="zh-TW">暖心賦能者</span>
             <span class="role-name role-c" lang="zh-TW">魅力說書人</span>
@@ -459,7 +463,9 @@
       <div id="view-result" class="view">
         <div style="text-align:center;"><span class="result-badge" id="res-greeting"></span></div>
         <div id="res-hero-box" class="result-card-hero">
-          <div id="res-visual-container"></div>
+          <div id="res-visual-container" class="archetype-crop-frame">
+            <img data-src="./results.webp" alt="">
+          </div>
           <div id="res-name" class="result-name"></div>
           <div id="res-ticket" class="ticket-pill"></div>
         </div>
@@ -715,6 +721,9 @@
       if (!emailInput || !emailRegex.test(emailInput)) { errEmail.style.display = 'block'; valid = false; } else { errEmail.style.display = 'none'; }
       if (!valid) return;
       userData.name = nameInput; userData.email = emailInput; currentQIndex = 0;
+      // Load the result artwork while the visitor answers the questions.
+      const resultImage = document.querySelector('#res-visual-container img');
+      if (!resultImage.src) resultImage.src = resultImage.dataset.src;
       renderQuestion(); goToView('view-quiz');
     }
 
@@ -799,7 +808,9 @@
       document.getElementById('res-greeting').textContent = t('greeting').replace('{name}', () => userData.name);
       const heroBox = document.getElementById('res-hero-box');
       heroBox.style.background = primary.bg; heroBox.style.borderColor = primary.border; heroBox.style.color = primary.color;
-      document.getElementById('res-visual-container').innerHTML = `<div class="archetype-crop-frame ${primary.cropClass}"><img src="./四大類人格.jpg" alt="${primary[locale]}" /></div>`;
+      const visual = document.getElementById('res-visual-container');
+      visual.className = `archetype-crop-frame ${primary.cropClass}`;
+      visual.querySelector('img').alt = primary[locale];
       document.getElementById('res-name').textContent = primary[locale];
       document.getElementById('res-ticket').textContent = t('ticket') + primary.ticket[locale];
       document.getElementById('res-secondary').textContent = `${secondary.icon} ${secondary[locale]}`;

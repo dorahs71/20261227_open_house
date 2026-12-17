@@ -30,6 +30,11 @@ Icon
 *.pptx
 *.pdf
 
+# Keep image originals local and publish WebP files only
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+
 # Logs
 *.log
 npm-debug.log*
