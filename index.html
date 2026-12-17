@@ -16,38 +16,45 @@
   <link rel="preload" href="./四大類人格.jpg" as="image" />
   <style>
     :root {
-      --blue: #2563EB; --blue-light: #EFF6FF;
-      --orange: #F97316; --orange-light: #FFF7ED;
-      --purple: #9333EA; --purple-light: #FAF5FF;
-      --green: #10B981; --green-light: #ECFDF5;
+      --tm-blue: #004C97; --tm-blue-dark: #003570; --tm-blue-light: #E3F2FD;
+      --tm-gold: #D4A017; --tm-gold-light: #FFF8E1;
+      --tm-maroon: #772432;
       --text-dark: #1E293B; --text-muted: #64748B;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; padding: 20px 16px; position: relative;
+      align-items: center; justify-content: center; padding: max(24px, min(4vw, 6vh)) 16px 20px; position: relative;
       overflow-x: hidden;
-      background: linear-gradient(135deg, #DBEAFE 0%, #FFEDD5 35%, #F3E8FF 70%, #D1FAE5 100%);
-      background-size: 300% 300%; animation: gradientFlow 14s ease infinite;
+      background: #d9f1ff;
     }
-    @keyframes gradientFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .frame-deco {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(ellipse 48% 30% at 50% 18%, #fff 0%, transparent 77%),
+        radial-gradient(ellipse at 50% 49%, #fff 12%, #e5f6ff 49%, #93d8ff 81%, #46b1f6);
     }
-    .blob { position: fixed; border-radius: 50%; filter: blur(70px); z-index: 0; opacity: 0.65; pointer-events: none; }
-    .blob-1 { width: 340px; height: 340px; background: #60A5FA; top: -80px; left: -80px; }
-    .blob-2 { width: 320px; height: 320px; background: #FB923C; top: 15%; right: -90px; }
-    .blob-3 { width: 350px; height: 350px; background: #C084FC; bottom: -90px; left: 10%; }
-    .blob-4 { width: 300px; height: 300px; background: #34D399; bottom: 5%; right: 5%; }
+    .ribbon-top { position: absolute; top: 0; left: 0; width: 100%; height: min(34.3vw, 54vh); }
+    .ribbon-base { position: absolute; bottom: 0; left: 0; width: 100%; height: clamp(130px, 23vw, 32vh); }
+    @media (max-width: 640px) {
+      body { padding-bottom: 78px; }
+      .ribbon-top { height: min(41vw, 40vh); }
+    }
     .container { width: 100%; max-width: 580px; position: relative; z-index: 1; }
+    .top-bar { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+    .tm-logo { width: clamp(104px, min(28vw, 15vh), 136px); height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12)); margin-bottom: 2px; }
     .badge-host {
-      display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px); padding: 8px 18px; border-radius: 999px; font-size: 13px;
-      font-weight: 700; color: #334155; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); margin-bottom: 16px;
+      display: inline-flex; align-items: center; padding: 8px min(3.2vw, 18px);
+      border-radius: 999px; margin-bottom: 16px; white-space: nowrap;
+      background: linear-gradient(90deg, #002550, #00457f 50%, #002550);
+      color: #fff; font-size: clamp(11px, 3.45vw, 15px); font-weight: 700; line-height: 1.35;
+      box-shadow: 0 3px 10px rgba(0, 48, 100, .16);
     }
-    .top-bar { display: flex; justify-content: center; width: 100%; }
+    .badge-host span {
+      border-left: 1px solid rgba(255, 255, 255, .8);
+      margin-left: .75em; padding-left: .75em;
+    }
     .card {
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px); border-radius: 28px;
       padding: 36px 28px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8);
@@ -57,63 +64,187 @@
     .view { display: none; animation: fadeIn 0.35s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .hero-title { font-size: clamp(26px, 5vw, 34px); font-weight: 900; line-height: 1.25; text-align: center; margin-bottom: 10px; color: #0F172A; }
-    .gradient-text { background: linear-gradient(90deg, #2563EB, #9333EA, #F97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
-    .hero-subtitle { text-align: center; font-size: 17px; font-weight: 700; color: #334155; margin-bottom: 22px; letter-spacing: 0.5px; }
-    .hook-box { background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); border-radius: 18px; padding: 20px; margin-bottom: 26px; border: 1px solid #E2E8F0; text-align: center; }
-    .hook-box p { font-size: 15px; line-height: 1.65; color: #475569; }
-    .hook-box strong { color: #0F172A; font-size: 16px; display: block; margin-bottom: 6px; }
-    .pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-    .pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
-    .pill-blue { background: var(--blue-light); color: var(--blue); }
-    .pill-orange { background: var(--orange-light); color: var(--orange); }
-    .pill-purple { background: var(--purple-light); color: var(--purple); }
-    .pill-green { background: var(--green-light); color: var(--green); }
+    /* Keep the wider layout on the welcome screen only. */
+    body:has(#view-home.active) { padding-block: 5.5vh 2vh; }
+    .container:has(#view-home.active) { max-width: clamp(810px, 103vh, 944px); }
+    .container:has(#view-home.active) .top-bar { gap: 6px; }
+    .container:has(#view-home.active) .badge-host { margin-bottom: 12px; padding-block: 6px; }
+    .card:has(#view-home.active) { padding: clamp(14px, 2.1vh, 22px) clamp(18px, 2.8vh, 28px); }
+    .hero-title {
+      font-size: clamp(23px, 3.35vh, 31px); font-weight: 900; line-height: 1.16;
+      text-align: center; margin-bottom: 4px; color: #0F172A;
+    }
+    .gradient-text { background: linear-gradient(90deg, #004C97, #772432, #D4A017); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; }
+    .hero-subtitle { text-align: center; font-size: 15px; font-weight: 700; color: #334155; letter-spacing: .5px; }
+    .hook-box {
+      display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center;
+      background: #F9F2E5; border: 1px solid #EFDFC4; border-radius: 18px;
+      padding: 4px 2%; margin: clamp(10px, 1.5vh, 16px) 0;
+    }
+    .hook-copy { text-align: center; }
+    .hook-copy p { font-size: 15px; line-height: 1.7; color: #475569; text-wrap: balance; }
+    .hook-copy b, .hook-coach { white-space: nowrap; }
+    .hook-copy h2 { color: #0F172A; font-size: clamp(18px, 2.4vh, 21px); margin-bottom: 8px; }
+    .talent-preview {
+      position: relative; container-type: inline-size; text-align: center;
+      width: min(45vh, calc(78vh - 265px), 41vw, 410px);
+    }
+    .talent-illustration {
+      display: block; width: 100%; height: auto;
+      mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent),
+                  linear-gradient(transparent, #000 3% 97%, transparent);
+      mask-composite: intersect;
+    }
+    /* Keep the names sharp on the four printed banners, even on small screens. */
+    .role-name {
+      position: absolute; transform: translate(-50%, -50%); font-size: clamp(14px, 5.65cqw, 23px);
+      min-width: 5.7em; width: 33%; padding: .16em 0 .22em; line-height: 1.12;
+      font-weight: 700; white-space: nowrap; border-radius: 5% 5% 45% 45% / 8% 8% 24% 24%;
+    }
+    .role-a { top: 47.2%; left: 27%; color: #154369; background: #D6EAF6; }
+    .role-b { top: 47.2%; left: 73%; color: #AA411B; background: #FFE7CB; }
+    .role-c { top: 93.1%; left: 27%; color: #713490; background: #F0D4F4; }
+    .role-d { top: 93.1%; left: 73%; color: #12695F; background: #D2F1E3; }
+    @container (max-width: 240px) {
+      .role-name { padding-block: .1em; }
+    }
+    .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .home-actions .btn { margin: 0; padding: 12px 10px; }
+    .agenda-open {
+      display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+      margin-top: 14px; padding: 8px 15px; border-radius: 24px; border: 1px solid #9EAFBE;
+      background: #FFFFFFA6; color: var(--tm-blue-dark); font-family: inherit; font-weight: 700; font-size: 14px; line-height: 1.4; cursor: pointer;
+    }
+    .agenda-open:hover { background: white; border-color: var(--tm-blue); }
+    @media (min-width: 701px) and (max-height: 690px) {
+      body:has(#view-home.active) { padding-block: 5vh 10px; }
+      .container:has(#view-home.active) .tm-logo { width: clamp(76px, 14vh, 96px); }
+      .container:has(#view-home.active) .top-bar { gap: 5px; }
+      .container:has(#view-home.active) .badge-host { padding-block: 5px; margin-bottom: 10px; }
+      .card:has(#view-home.active) { padding: 14px 20px; }
+      .hook-box { margin: 10px 0; padding-block: 4px; }
+      .talent-preview { width: clamp(190px, 87vh - 273px, 284px); }
+      .home-actions .btn { padding-block: 11px; }
+    }
+    @media (max-width: 700px) {
+      body:has(#view-home.active) { min-height: 100svh; padding: 18px 12px 14px; }
+      .container:has(#view-home.active) { max-width: 490px; }
+      .container:has(#view-home.active) .tm-logo { width: clamp(82px, 12svh, 116px); }
+      .container:has(#view-home.active) .top-bar { gap: 6px; }
+      .container:has(#view-home.active) .badge-host { padding-block: 6px; margin-bottom: 10px; }
+      .card:has(#view-home.active) { padding: 13px 12px; }
+      .hero-title { font-size: clamp(16px, 4.95vw, 24px); }
+      .hero-subtitle { font-size: clamp(12px, 3.4vw, 15px); }
+      .hook-box { display: flex; flex-direction: column; gap: 3px; padding: 9px 4px; margin: 9px 0; }
+      .hook-copy { display: contents; }
+      .hook-copy h2 { font-size: 16px; margin: 0; }
+      .hook-copy p { font-size: 14px; line-height: 1.5; }
+      .talent-preview { order: 1; width: min(100%, 78svh - 327px, 384px); }
+      .agenda-open { order: 2; margin: 0; }
+      .home-actions { gap: 8px; grid-template-columns: 1fr 1.24fr; }
+      .home-actions .btn { font-size: clamp(13px, 3.7vw, 16px); padding: 13px 2px; border-radius: 12px; }
+    }
+    @media (max-width: 700px) and (max-height: 780px) {
+      body:has(#view-home.active) { padding: 16px 12px 12px; }
+      .card:has(#view-home.active) { padding: 12px; }
+      .hook-box { padding-block: 8px; margin: 8px 0; }
+      .hook-lead { display: none; }
+      .talent-preview { width: min(100%, 86svh - 352px); }
+      .home-actions .btn { padding-block: 10px; }
+    }
+    @media (max-width: 700px) and (max-height: 640px) {
+      .container:has(#view-home.active) .tm-logo { width: 68px; }
+      .container:has(#view-home.active) .badge-host { margin-bottom: 7px; }
+      .gradient-text, .hero-subtitle { display: none; }
+      .hero-title { font-size: 19px; }
+      .talent-preview { width: min(100%, 88svh - 312px); }
+      .hook-copy p { font-size: 13px; }
+    }
+    @media (min-width: 701px) and (max-height: 560px) {
+      .container:has(#view-home.active) .tm-logo { width: 68px; }
+      .container:has(#view-home.active) .badge-host { margin-bottom: 7px; }
+      .gradient-text, .hero-subtitle { display: none; }
+    }
+    /* The schedule scrolls independently while its close button stays in view. */
+    html:has(dialog[open]) { overflow: hidden; }
+    dialog {
+      width: min(740px, 94vw); max-width: none; max-height: 92vh; max-height: 92dvh;
+      margin: auto; border: 0; border-radius: 22px; color: var(--text-dark);
+      box-shadow: 0 24px 80px #001E4780; overflow: hidden;
+    }
+    #agenda[open] { display: flex; flex-direction: column; }
+    dialog::backdrop { background: #031B39A6; backdrop-filter: blur(4px); }
+    .agenda-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 14px 20px; background: linear-gradient(115deg, #002550, #00519b);
+      color: white; border-bottom: 3px solid #ffcf47;
+    }
+    .agenda-header h2 { font-size: clamp(16px, 3.9vw, 21px); line-height: 1.35; }
+    .dialog-close {
+      display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0;
+      border-radius: 50%; background: #FFFFFF24; color: white; font-size: 26px; cursor: pointer;
+    }
+    .dialog-close:hover { background: #FFFFFF42; }
+    .agenda-content { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 18px; }
+    .agenda-content ol { list-style: none; }
+    .agenda-content li {
+      display: grid; grid-template-columns: 125px 1fr; gap: 16px; align-items: start;
+      padding: clamp(6px, 1.2vh, 10px) 0; border-bottom: 1px solid #DCE8F2; line-height: 1.45;
+    }
+    .agenda-content li:last-child { border-bottom: none; }
+    .agenda-time { color: var(--tm-blue); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .agenda-content strong { font-size: 16px; }
+    .agenda-time small { display: block; color: #52657C; font-weight: 500; font-size: 13px; }
+    .agenda-note { margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: #FFF5DC; color: #734611; font-size: 14px; line-height: 1.6; }
+    @media (max-width: 600px) {
+      .agenda-header { padding: 10px 12px; }
+      .agenda-content { padding: 2px 16px 16px; }
+      .agenda-content li { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
+      .agenda-time { display: flex; align-items: baseline; gap: 10px; }
+    }
     .btn {
       width: 100%; padding: 16px 24px; border-radius: 16px; font-size: 17px; font-weight: 800;
       border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
       gap: 10px; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%); color: #FFFFFF; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.32); margin-bottom: 14px; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(37, 99, 235, 0.4); }
-    .btn-accupass { background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); color: #FFFFFF; box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3); }
-    .btn-accupass:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(249, 115, 22, 0.4); }
+    .btn-primary { background: linear-gradient(135deg, #004C97 0%, #003570 100%); color: #FFFFFF; box-shadow: 0 10px 25px rgba(0, 76, 151, 0.35); margin-bottom: 14px; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 76, 151, 0.45); }
+    .btn-accupass { background: linear-gradient(135deg, #FACC15 0%, #D4A017 100%); color: #1E3A5F; box-shadow: 0 10px 25px rgba(212, 160, 23, 0.4); }
+    .btn-accupass:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(212, 160, 23, 0.55); }
     .workshop-cta-box .btn-accupass { animation: pulseGlow 2s ease-in-out infinite; }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4), 0 0 0 0 rgba(253, 230, 138, 0); }
-      50% { box-shadow: 0 8px 28px rgba(249, 115, 22, 0.7), 0 0 28px 10px rgba(253, 230, 138, 0.6), 0 0 60px 20px rgba(249, 115, 22, 0.25); }
+      0%, 100% { box-shadow: 0 8px 20px rgba(212, 160, 23, 0.45), 0 0 0 0 rgba(250, 204, 21, 0); }
+      50% { box-shadow: 0 8px 28px rgba(212, 160, 23, 0.7), 0 0 28px 10px rgba(250, 204, 21, 0.5), 0 0 60px 20px rgba(212, 160, 23, 0.2); }
     }
     .btn-secondary { background: #F1F5F9; color: #475569; font-size: 15px; padding: 13px 20px; }
     .btn-secondary:hover { background: #E2E8F0; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
-    .footer-host { text-align: center; font-size: 12px; color: #64748B; margin-top: 22px; font-weight: 600; }
     .section-title { font-size: 22px; font-weight: 900; text-align: center; margin-bottom: 8px; color: #0F172A; }
     .section-desc { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 24px; line-height: 1.5; }
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #334155; }
     .form-input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid #E2E8F0; font-size: 16px; font-family: inherit; transition: border-color 0.2s; background: #F8FAFC; }
-    .form-input:focus { outline: none; border-color: #2563EB; background: #FFFFFF; }
+    .form-input:focus { outline: none; border-color: #004C97; background: #FFFFFF; }
     .error-msg { color: #EF4444; font-size: 13px; font-weight: 600; margin-top: 6px; display: none; }
-    .progress-wrap { margin-bottom: 20px; }
+    .progress-wrap { display: none; margin-bottom: 20px; }
+    .card:has(#view-quiz.active, #view-result.active) .progress-wrap { display: block; }
     .progress-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 8px; }
     .progress-bar-bg { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; width: 16.66%; background: linear-gradient(90deg, #2563EB, #9333EA, #F97316); border-radius: 999px; transition: width 0.3s ease; }
-    .question-zh { font-size: 20px; font-weight: 900; color: #0F172A; line-height: 1.4; margin-bottom: 4px; }
-    .question-en { font-size: 14px; font-weight: 600; color: #64748B; margin-bottom: 14px; }
+    .progress-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #004C97, #772432, #D4A017); border-radius: 999px; transition: width 0.3s ease; }
+    .question-title { font-size: 20px; font-weight: 900; color: #0F172A; line-height: 1.4; margin-bottom: 14px; }
     .instruction-tip { background: #FEF3C7; color: #92400E; font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
     .reset-link { background: none; border: none; color: #B45309; text-decoration: underline; font-size: 12px; font-weight: 800; cursor: pointer; }
     .options-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
     .option-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 2px solid #E2E8F0; background: #FFFFFF; cursor: pointer; transition: all 0.18s ease; user-select: none; }
     .option-card:hover { border-color: #94A3B8; background: #F8FAFC; }
-    .option-card.selected { border-color: #2563EB; background: #EFF6FF; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12); }
+    .option-card.selected { border-color: #004C97; background: #E3F2FD; box-shadow: 0 4px 12px rgba(0, 76, 151, 0.15); }
     .option-text { flex: 1; }
     .option-title { font-size: 16px; font-weight: 800; color: #0F172A; margin-bottom: 4px; }
-    .option-desc-zh { font-size: 14px; color: #334155; line-height: 1.4; }
-    .option-desc-en { font-size: 13px; color: #64748B; line-height: 1.4; margin-top: 2px; }
+    .option-desc { font-size: 14px; color: #334155; line-height: 1.4; }
     .rank-circle { width: 36px; height: 36px; border-radius: 50%; border: 2px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: #94A3B8; flex-shrink: 0; transition: all 0.2s ease; }
     .option-card.selected .rank-circle { border: none; color: #FFFFFF; transform: scale(1.08); }
-    .rank-1 { background: #2563EB; } .rank-2 { background: #7C3AED; } .rank-3 { background: #F97316; } .rank-4 { background: #64748B; }
+    .rank-1 { background: #004C97; } .rank-2 { background: #772432; } .rank-3 { background: #D4A017; } .rank-4 { background: #64748B; }
     .nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
     .result-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
     .result-card-hero { border-radius: 22px; padding: 26px 20px; text-align: center; margin-bottom: 20px; border: 2px solid transparent; }
@@ -132,8 +263,7 @@
     .crop-C img { margin-left: -200%; }
     .crop-D { background-color: #D1FAE5; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
     .crop-D img { margin-left: -300%; }
-    .result-name-zh { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
-    .result-name-en { font-size: 15px; font-weight: 700; opacity: 0.85; margin-bottom: 14px; }
+    .result-name { font-size: 28px; font-weight: 900; margin-bottom: 14px; }
     .ticket-pill { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
     .secondary-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
     .workshop-cta-box { background: linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 100%); border: 1.5px solid #FDBA74; border-radius: 18px; padding: 20px; margin-bottom: 20px; text-align: center; }
@@ -145,161 +275,428 @@
     .trait-row:last-of-type { border-bottom: none; }
     .traits-peek-wrap { position: relative; overflow: hidden; max-height: 38px; }
     .traits-peek-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(248,250,252,0.2), #F8FAFC 85%); pointer-events: none; }
-    .traits-lock-cta { text-align: center; margin-top: 10px; font-size: 13px; font-weight: 800; color: #7C3AED; }
+    .traits-lock-cta { text-align: center; margin-top: 10px; font-size: 13px; font-weight: 800; color: #772432; }
     .screenshot-tip { display: flex; align-items: flex-start; gap: 12px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
     .screenshot-tip-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
     .screenshot-tip-text { font-size: 13px; font-weight: 700; color: #166534; line-height: 1.6; }
+    .language-switch {
+      position: absolute; top: 18px; right: 20px; z-index: 2;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid #B7D8EF; border-radius: 24px; padding: 9px 14px;
+      color: var(--tm-blue-dark); background: #FFF; box-shadow: 0 3px 10px #00255026;
+      font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .language-switch:hover { background: #EEF7FF; }
+    .agenda-header .language-switch {
+      position: static; margin-left: auto; border-color: #FFFFFF80; padding: 6px 10px;
+      background: transparent; color: white; font-size: 13px;
+    }
+    .instruction-tip, .secondary-box { gap: 10px; }
+    .reset-link { flex: none; }
+    .nav-btns .btn { padding-inline: 8px; }
+    .result-badge { overflow-wrap: anywhere; }
+    html:lang(en) .hero-subtitle { letter-spacing: 0; }
+    html:lang(en) .hook-copy h2 { text-wrap: balance; }
+    html:lang(en) .result-name { font-size: clamp(20px, 5vw, 26px); }
+    html:lang(en) .secondary-box { flex-wrap: wrap; }
+    html:lang(en) .badge-host { font-size: clamp(10px, 3.1vw, 15px); }
+    @media (max-width: 700px) {
+      .language-switch { top: 12px; right: 12px; padding: 8px 10px; font-size: 13px; gap: 4px; }
+      html:lang(en) .hook-copy p { text-wrap: pretty; font-size: 13px; }
+      html:lang(en) .hook-copy h2 { font-size: clamp(14px, 3.85vw, 16px); }
+      html:lang(en) .home-actions .btn { font-size: clamp(12px, 3.4vw, 16px); }
+      html:lang(en) .hook-lead { display: none; }
+      html:lang(en) .hero-subtitle { font-size: clamp(12px, 3.2vw, 15px); }
+    }
   </style>
 </head>
 <body>
-  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div>
+  <div class="frame-deco" aria-hidden="true">
+    <svg class="ribbon-top" viewBox="0 0 700 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="top-gold" x2=".5" spreadMethod="reflect">
+          <stop stop-color="#ffbc15"/>
+          <stop offset=".19" stop-color="#fff2a3"/>
+          <stop offset=".46" stop-color="#ffc41c"/>
+          <stop offset=".78" stop-color="#ffdf5a"/>
+          <stop offset="1" stop-color="#fff1a8"/>
+        </linearGradient>
+        <radialGradient id="top-navy" gradientUnits="userSpaceOnUse" cx="350" cy="528" r="523">
+          <stop offset=".94" stop-color="#004885"/>
+          <stop offset=".98" stop-color="#002958"/>
+          <stop offset="1" stop-color="#001a40"/>
+        </radialGradient>
+        <!-- Each highlight follows the radius of its fold. -->
+        <radialGradient id="satin" gradientUnits="userSpaceOnUse" cx="350" cy="528" r="592.97">
+          <stop offset=".882" stop-color="#26b8ff"/>
+          <stop offset=".893" stop-color="#008ef0"/>
+          <stop offset=".92" stop-color="#0064bc"/>
+          <stop offset=".958" stop-color="#003a7b"/>
+          <stop offset=".995" stop-color="#00204d"/>
+        </radialGradient>
+        <radialGradient id="satin-mid" href="#satin" cx="350" cy="506" r="611.11"/>
+        <radialGradient id="satin-outer" href="#satin" cx="350" cy="458" r="604.31"/>
+      </defs>
+      <!-- All arches and their gradients share the logo's centerline at x=350. -->
+      <path fill="url(#top-gold)" stroke="#fff8bb" stroke-width="2" d="M-2 178.16A465 465 0 0 1 702 178.16V-2H-2Z"/>
+      <path fill="url(#top-navy)" d="M-2 157.98A495 495 0 0 1 702 157.98V-2H-2Z"/>
+      <g stroke="#a4e7ff" stroke-width=".85">
+        <path fill="url(#satin)" d="M-2 141.19A523 523 0 0 1 702 141.19V-2H-2Z"/>
+        <path fill="url(#satin-mid)" d="M-2 97.81A539 539 0 0 1 702 97.81V-2H-2Z"/>
+        <path fill="url(#satin-outer)" d="M-2 57.77A533 533 0 0 1 702 57.77V-2H-2Z"/>
+      </g>
+    </svg>
+
+    <svg class="ribbon-base" viewBox="0 0 700 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="base-gold" x2=".5" spreadMethod="reflect">
+          <stop stop-color="#ffbc0a"/>
+          <stop offset=".18" stop-color="#ffda49"/>
+          <stop offset=".42" stop-color="#fff6a7"/>
+          <stop offset="1" stop-color="#ffcb1c"/>
+        </linearGradient>
+        <linearGradient id="base-fold" x2=".5" spreadMethod="reflect">
+          <stop stop-color="#00437f"/>
+          <stop offset=".24" stop-color="#009bfa"/>
+          <stop offset=".58" stop-color="#00386d"/>
+          <stop offset="1" stop-color="#00589f"/>
+        </linearGradient>
+        <linearGradient id="base-navy" x2=".5" spreadMethod="reflect">
+          <stop stop-color="#002754"/>
+          <stop offset=".48" stop-color="#004587"/>
+          <stop offset="1" stop-color="#003369"/>
+        </linearGradient>
+        <linearGradient id="base-sheen" x2="0" y2="1">
+          <stop stop-color="#169fff" stop-opacity=".78"/>
+          <stop offset=".28" stop-color="#007be4" stop-opacity=".24"/>
+          <stop offset=".68" stop-color="#006cd2" stop-opacity="0"/>
+        </linearGradient>
+        <path id="front-wave" d="M-2 72C82 125 194 74 350 74S618 125 702 72V162H-2Z"/>
+      </defs>
+      <path fill="url(#base-gold)" d="M0 4C95 123 214 68 350 68S605 123 700 4V160H0Z"/>
+      <path fill="#fffaad" d="M0 4C95 123 214 68 350 68S605 123 700 4V17C598 126 482 71 350 71S102 126 0 17Z"/>
+      <path fill="url(#base-fold)" d="M0 38C108 128 220 81 350 81S592 128 700 38V160H0Z"/>
+      <path fill="url(#base-navy)" d="M0 60C88 120 218 86 350 86S612 120 700 60V160H0Z"/>
+      <use href="#front-wave" fill="url(#base-navy)"/>
+      <use href="#front-wave" fill="url(#base-sheen)" stroke="#b9edff" stroke-width=".8"/>
+    </svg>
+  </div>
+  <button type="button" class="language-switch" lang="en" aria-label="Switch to English">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+    </svg>
+    <span>English</span>
+  </button>
   <div class="container">
-    <div class="top-bar"><div class="badge-host">🌟Premium & BID Toastmasters Open House</div></div>
+    <div class="top-bar">
+      <img src="./logo.png" alt="Toastmasters International" class="tm-logo">
+      <div class="badge-host">Division A • Open House <span data-i18n="host">Premium + BID 主辦</span></div>
+    </div>
     <div class="card">
       <div id="view-home" class="view active">
-        <h1 class="hero-title">Discover Your Talent<span class="gradient-text">Make Your Life a Masterpiece!</span></h1>
-        <p class="hero-subtitle">找到天賦・找到定位・活出你的志業</p>
+        <h1 class="hero-title" lang="en">Discover Your Talent<span class="gradient-text">Make Your Life a Masterpiece!</span></h1>
+        <p class="hero-subtitle" data-i18n="subtitle">找到天賦・找到定位・活出你的志業</p>
         <div class="hook-box">
-          <strong>✨ 1 分鐘測出你的職場天賦原型</strong>
-          <p>你不是不夠好，只是還沒找到對的位置！<br>立即解鎖你的專屬天賦光譜<br>報名參加由資深職涯教練 <b>Edward Chen, DTM（陳世明）</b> <br>帶領的深度工作坊！</p>
-          <div class="pill-row">
-            <span class="pill pill-blue">🧭 策略領航員</span>
-            <span class="pill pill-orange">🧡 暖心賦能者</span>
-            <span class="pill pill-purple">📖 魅力說書人</span>
-            <span class="pill pill-green">🚀 遠見影響家</span>
+          <figure class="talent-preview" data-i18n-aria="roles" aria-label="四大職場天賦原型">
+            <img class="talent-illustration" src="./four.jpg" width="1000" height="1000" alt="">
+            <span class="role-name role-a" lang="zh-TW">策略領航員</span>
+            <span class="role-name role-b" lang="zh-TW">暖心賦能者</span>
+            <span class="role-name role-c" lang="zh-TW">魅力說書人</span>
+            <span class="role-name role-d" lang="zh-TW">遠見影響家</span>
+          </figure>
+          <div class="hook-copy">
+            <h2 data-i18n="hook">✨ 1 分鐘測出你的職場天賦原型</h2>
+            <p data-i18n="intro"><span class="hook-lead">你不是不夠好，只是還沒找到對的位置！<br></span><span class="hook-coach">和資深職涯教練</span> <b>Edward Chen, DTM（陳世明）</b><br>一起在工作坊解鎖你的專屬天賦光譜。</p>
+            <button type="button" class="agenda-open" aria-haspopup="dialog" aria-controls="agenda">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>
+              </svg>
+              <span data-i18n="schedule">查看工作坊流程</span>
+            </button>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="goToView('view-info')">✨ 做心理測驗</button>
-        <a href="https://www.accupass.com/event/2611210026082613897810" target="_blank" rel="noopener noreferrer" class="btn btn-accupass">🎉 報名 12/27 工作坊</a>
-        <div class="footer-host">主辦單位：Premium & BID Toastmasters</div>
+        <div class="home-actions">
+          <button type="button" class="btn btn-primary" onclick="goToView('view-info')" data-i18n="quiz">✨ 做心理測驗</button>
+          <a href="https://www.accupass.com/event/2611210026082613897810" target="_blank" rel="noopener noreferrer" class="btn btn-accupass" data-i18n="register">🎉 報名 12/27 工作坊</a>
+        </div>
       </div>
 
       <div id="view-info" class="view">
-        <h2 class="section-title">開啟你的天賦探索 ✨</h2>
-        <p class="section-desc">請先填寫你的英文名與信箱，完成 6 題直覺排序即可揭曉你的專屬天賦原型！</p>
+        <h2 class="section-title" data-i18n="info">開啟你的天賦探索 ✨</h2>
+        <p class="section-desc" data-i18n="infoHelp">請先填寫你的英文名與信箱，完成 6 題直覺排序即可揭曉你的專屬天賦原型！</p>
         <div class="form-group">
-          <label for="user-name">英文名字 English Name *</label>
-          <input type="text" id="user-name" class="form-input" placeholder="例如：Dora / Alex" />
-          <div id="err-name" class="error-msg">請輸入你的英文名字</div>
+          <label for="user-name" data-i18n="name">英文名字 *</label>
+          <input type="text" id="user-name" data-i18n-placeholder="example" class="form-input" placeholder="例如：Dora / Alex" />
+          <div id="err-name" class="error-msg" data-i18n="nameError">請輸入你的英文名字</div>
         </div>
         <div class="form-group">
-          <label for="user-email">電子信箱 Email *</label>
+          <label for="user-email" data-i18n="email">電子信箱 *</label>
           <input type="email" id="user-email" class="form-input" placeholder="example@email.com" />
-          <div id="err-email" class="error-msg">請輸入有效的電子信箱</div>
+          <div id="err-email" class="error-msg" data-i18n="emailError">請輸入有效的電子信箱</div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="startQuiz()">開始心理測驗 ➔</button>
-        <button type="button" class="btn btn-secondary" onclick="goToView('view-home')">← 返回首頁</button>
+        <button type="button" class="btn btn-primary" onclick="startQuiz()" data-i18n="start">開始心理測驗 ➔</button>
+        <button type="button" class="btn btn-secondary" onclick="goToView('view-home')" data-i18n="back">← 返回首頁</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header"><span id="q-counter"></span><span id="q-percent">0%</span></div>
+        <div class="progress-bar-bg"><div id="q-progress-fill" class="progress-bar-fill"></div></div>
       </div>
 
       <div id="view-quiz" class="view">
-        <div class="progress-wrap">
-          <div class="progress-header"><span id="q-counter">Question 1 / 6</span><span id="q-percent">17%</span></div>
-          <div class="progress-bar-bg"><div id="q-progress-fill" class="progress-bar-fill"></div></div>
-        </div>
-        <div id="q-title-zh" class="question-zh"></div>
-        <div id="q-title-en" class="question-en"></div>
+        <div id="q-title" class="question-title"></div>
         <div class="instruction-tip">
-          <span>請依「最像你 (1)」到「最不像你 (4)」依序點擊</span>
-          <button type="button" class="reset-link" onclick="resetCurrentQuestion()">重新排序</button>
+          <span data-i18n="rank">請依「最像你 (1)」到「最不像你 (4)」依序點擊</span>
+          <button type="button" class="reset-link" onclick="resetCurrentQuestion()" data-i18n="reset">重新排序</button>
         </div>
         <div id="options-container" class="options-list"></div>
         <div class="nav-btns">
-          <button type="button" id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()">上一題</button>
-          <button type="button" id="btn-next" class="btn btn-primary" style="margin-bottom:0;" onclick="nextQuestion()" disabled>下一題</button>
+          <button type="button" id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()" data-i18n="previous">上一題</button>
+          <button type="button" id="btn-next" class="btn btn-primary" style="margin-bottom:0;" onclick="nextQuestion()" disabled></button>
         </div>
       </div>
 
       <div id="view-result" class="view">
-        <div style="text-align:center;"><span class="result-badge" id="res-greeting">Hi! 你的專屬天賦原型是</span></div>
+        <div style="text-align:center;"><span class="result-badge" id="res-greeting"></span></div>
         <div id="res-hero-box" class="result-card-hero">
           <div id="res-visual-container"></div>
-          <div id="res-name-zh" class="result-name-zh"></div>
-          <div id="res-name-en" class="result-name-en"></div>
+          <div id="res-name" class="result-name"></div>
           <div id="res-ticket" class="ticket-pill"></div>
         </div>
         <div id="res-traits" class="traits-box"></div>
         <div class="secondary-box">
-          <span style="color:#64748B; font-weight:700;">✨ 隱藏次要潛力</span>
+          <span style="color:#64748B; font-weight:700;" data-i18n="secondary">✨ 隱藏次要潛力</span>
           <strong id="res-secondary" style="color:#0F172A;"></strong>
         </div>
         <div class="workshop-cta-box">
-          <h3>想解鎖更多潛能、精準定位職場方向嗎？</h3>
-          <br>每個天賦都有專屬的舞台與發揮策略！<br>歡迎報名 <b>Premium & BID Toastmasters 發現天賦工作坊</b> <br>與資深職涯教練 Edward Chen, DTM（陳世明） <br> 一起找到最適合你的人生定位！</p>
-          <a href="https://www.accupass.com/event/2611210026082613897810" target="_blank" rel="noopener noreferrer" class="btn btn-accupass">🎉 報名 12/27 工作坊</a>
+          <h3 data-i18n="workshopTitle">想解鎖更多潛能、精準定位職場方向嗎？</h3>
+          <p data-i18n="workshopBody">每個天賦都有專屬的舞台與發揮策略！<br>歡迎報名 <b>Premium & BID Toastmasters 發現天賦工作坊</b> <br>與資深職涯教練 Edward Chen, DTM（陳世明） <br> 一起找到最適合你的人生定位！</p>
+          <a href="https://www.accupass.com/event/2611210026082613897810" target="_blank" rel="noopener noreferrer" class="btn btn-accupass" data-i18n="register">🎉 報名 12/27 工作坊</a>
         </div>
         <div class="screenshot-tip">
           <div class="screenshot-tip-icon">📸</div>
-          <div class="screenshot-tip-text">截圖保存測驗結果！<br>活動當天出示截圖至報到處，即可領取你的專屬入場券 🎟️</div>
+          <div class="screenshot-tip-text" data-i18n="screenshot">截圖保存測驗結果！<br>活動當天出示截圖至報到處，即可領取你的專屬入場券 🎟️</div>
         </div>
-        <button type="button" class="btn btn-secondary" onclick="restartQuiz()">🔄 重新測驗</button>
-        <div class="footer-host">主辦單位：Premium & BID Toastmasters</div>
+        <button type="button" class="btn btn-secondary" onclick="restartQuiz()" data-i18n="restart">🔄 重新測驗</button>
       </div>
     </div>
   </div>
 
+  <dialog id="agenda" aria-labelledby="agenda-title">
+    <header class="agenda-header">
+      <h2 id="agenda-title" data-i18n="agenda">🎤 活動流程</h2>
+      <button type="button" class="language-switch" lang="en" aria-label="Switch to English"><span>English</span></button>
+      <button type="button" class="dialog-close" data-i18n-aria="close" aria-label="關閉活動流程" autofocus>×</button>
+    </header>
+    <div class="agenda-content" tabindex="0">
+      <ol>
+        <li>
+          <div class="agenda-time">13:50 – 14:10</div>
+          <div><strong data-i18n="agenda0">報到 &amp; 領取入場門票</strong></div>
+        </li>
+        <li>
+          <div class="agenda-time">14:10 – 14:15 <small data-minutes="5">5 分鐘</small></div>
+          <div><strong data-i18n="agenda1">開場與 Toastmasters 介紹</strong></div>
+        </li>
+        <li>
+          <div class="agenda-time">14:15 – 14:30 <small data-minutes="15">15 分鐘</small></div>
+          <div><strong data-i18n="agenda2">互動破冰</strong></div>
+        </li>
+        <li>
+          <div class="agenda-time">14:30 – 15:10 <small data-minutes="40">40 分鐘</small></div>
+          <div><strong data-i18n="agenda3">主題工作坊：解鎖天賦，拿回職場主導權</strong></div>
+        </li>
+        <li>
+          <div class="agenda-time">15:10 – 15:30 <small data-minutes="20">20 分鐘</small></div>
+          <div><strong data-i18n="agenda4">探索集點 ＆ 茶敘交流</strong></div>
+        </li>
+        <li>
+          <div class="agenda-time">15:30 – 15:45 <small data-minutes="15">15 分鐘</small></div>
+          <div><strong data-i18n="agenda5">即席演講小組挑戰</strong></div>
+        </li>
+        <li>
+          <div class="agenda-time">15:45 – 15:53 <small data-minutes="8">8 分鐘</small></div>
+          <div><strong data-i18n="agenda6">示範演講</strong></div>
+        </li>
+        <li>
+          <div class="agenda-time">15:53 – 16:00 <small data-minutes="7">7 分鐘</small></div>
+          <div><strong data-i18n="agenda7">結束：分會特色介紹 &amp; 會員分享</strong></div>
+        </li>
+      </ol>
+      <p class="agenda-note" data-i18n="note">16:00 正式流程結束後，現場開放自由交流、集點兌換與大合照。請於 <b>16:15 前</b>離場，以便準時清場。</p>
+    </div>
+  </dialog>
+
   <script>
+    const agenda = document.getElementById('agenda');
+    document.querySelector('.agenda-open').addEventListener('click', () => {
+      agenda.showModal();
+      agenda.querySelector('.agenda-content').scrollTop = 0;
+    });
+    agenda.querySelector('.dialog-close').addEventListener('click', () => agenda.close());
+    agenda.addEventListener('click', event => {
+      if (event.target === agenda) agenda.close();
+    });
+
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGdArWlI0eoQXkCNcze0dnEx-xg1YHwmgAd1-Q2gZg8aYkAYXPZ7uqNFq7F-W4FLwc/exec";
     const ACCUPASS_URL = "https://www.accupass.com/event/2611210026082613897810";
     document.querySelectorAll('.btn-accupass').forEach(el => { el.href = ACCUPASS_URL; });
 
+    const MESSAGES = {
+      roles: {"zh": "四大職場天賦原型", "en": "Four workplace talent types"},
+      example: {"zh": "例如：Dora / Alex", "en": "e.g. Dora or Alex"},
+      close: {"zh": "關閉活動流程", "en": "Close agenda"},
+      host: {"zh": "Premium + BID 主辦", "en": "By Premium + BID"},
+      subtitle: {"zh": "找到天賦・找到定位・活出你的志業", "en": "Find your strengths. Find your calling."},
+      hook: {"zh": "✨ 1 分鐘測出你的職場天賦原型", "en": "✨ Find your talent type in 1 minute"},
+      intro: {"zh": "<span class=\"hook-lead\">你不是不夠好，只是還沒找到對的位置！<br></span><span class=\"hook-coach\">和資深職涯教練</span> <b>Edward Chen, DTM（陳世明）</b><br>一起在工作坊解鎖你的專屬天賦光譜。", "en": "<span class=\"hook-lead\">Your strengths may shine in a different role.<br></span>Explore your strengths with career coach <b>Edward Chen, DTM</b> at our workshop."},
+      schedule: {"zh": "查看工作坊流程", "en": "View workshop agenda"},
+      quiz: {"zh": "✨ 做心理測驗", "en": "✨ Take the quiz"},
+      register: {"zh": "🎉 報名 12/27 工作坊", "en": "🎉 Register Workshop for Dec 27"},
+      info: {"zh": "開啟你的天賦探索 ✨", "en": "Discover your strengths ✨"},
+      infoHelp: {"zh": "請先填寫你的英文名與信箱，完成 6 題直覺排序即可揭曉你的專屬天賦原型！", "en": "Enter your name and email, then rank the answers to six questions to discover your talent type."},
+      name: {"zh": "英文名字 *", "en": "Name in English *"},
+      email: {"zh": "電子信箱 *", "en": "Email address *"},
+      nameError: {"zh": "請輸入你的英文名字", "en": "Please enter your name in English."},
+      emailError: {"zh": "請輸入有效的電子信箱", "en": "Please enter a valid email address."},
+      start: {"zh": "開始心理測驗 ➔", "en": "Start the quiz ➔"},
+      back: {"zh": "← 返回首頁", "en": "← Back to home"},
+      rank: {"zh": "請依「最像你 (1)」到「最不像你 (4)」依序點擊", "en": "Tap in order from most like you (1) to least like you (4)."},
+      reset: {"zh": "重新排序", "en": "Reset"},
+      previous: {"zh": "上一題", "en": "Back"},
+      secondary: {"zh": "✨ 隱藏次要潛力", "en": "✨ Secondary talent"},
+      workshopTitle: {"zh": "想解鎖更多潛能、精準定位職場方向嗎？", "en": "How can you put your strengths to work?"},
+      workshopBody: {"zh": "每個天賦都有專屬的舞台與發揮策略！<br>歡迎報名 <b>Premium & BID Toastmasters 發現天賦工作坊</b> <br>與資深職涯教練 Edward Chen, DTM（陳世明） <br> 一起找到最適合你的人生定位！", "en": "Join career coach <b>Edward Chen, DTM</b> at the <b>Premium & BID Toastmasters Discover Your Talent workshop</b> to explore where your strengths can take you."},
+      screenshot: {"zh": "截圖保存測驗結果！<br>活動當天出示截圖至報到處，即可領取你的專屬入場券 🎟️", "en": "Save a screenshot of your result!<br>Show it at check-in to collect your talent ticket. 🎟️"},
+      restart: {"zh": "🔄 重新測驗", "en": "🔄 Retake the quiz"},
+      agenda: {"zh": "🎤 活動流程", "en": "🎤 Agenda Highlights"},
+      note: {"zh": "16:00 正式流程結束後，現場開放自由交流、集點兌換與大合照。請於 <b>16:15 前</b>離場，以便準時清場。", "en": "The program ends at 16:00. Stay for networking, stamp redemption and a group photo. Please leave by <b>16:15</b> so we can clear the venue on time."},
+      agenda0: {"zh": "報到 & 領取入場門票", "en": "Check-in & Claim Your Talent Ticket"},
+      agenda1: {"zh": "開場與 Toastmasters 介紹", "en": "Opening & Introduction to Toastmasters"},
+      agenda2: {"zh": "互動破冰", "en": "Icebreaker"},
+      agenda3: {"zh": "主題工作坊：解鎖天賦，拿回職場主導權", "en": "Workshop: Unlock Your Talent, Reclaim Your Career Ownership"},
+      agenda4: {"zh": "探索集點 ＆ 茶敘交流", "en": "5-Station Stamp Rally & Networking Break"},
+      agenda5: {"zh": "即席演講小組挑戰", "en": "Table Topics (Impromptu Challenge)"},
+      agenda6: {"zh": "示範演講", "en": "Demo Speech"},
+      agenda7: {"zh": "結束：分會特色介紹 & 會員分享", "en": "Closing: Club Showcase & Member Sharing"},
+      completed: {"zh": "測驗完成", "en": "Quiz complete"},
+      next: {"zh": "下一題 ➔", "en": "Next ➔"},
+      results: {"zh": "看測驗結果 💡", "en": "See results 💡"},
+      traits: {"zh": "你的天賦光譜", "en": "Your strengths"},
+      unlock: {"zh": "🔒 完整分析・工作坊現場解鎖", "en": "🔒 Get your full profile at the workshop"},
+      greeting: {"zh": "Hi {name}！你的主天賦原型是", "en": "Hi {name}! Your talent type is"},
+      ticket: {"zh": "報到領取：", "en": "Collect at check-in: "},
+    };
+
     const QUESTIONS = [
-      { zh: "Q1. 週一早上開始工作，你最習慣先做哪件事？", en: "Starting your workday, what do you prioritize?", options: [
-        { key: "A", title: "(A) 排定計畫 Planning", zh: "列出待辦清單，拆解工作步驟", en: "Listing tasks and steps" },
-        { key: "B", title: "(B) 關心夥伴 Connecting", zh: "跟同事打招呼，確認大家狀態", en: "Checking in with teammates" },
-        { key: "C", title: "(C) 分享趣事 Energizing", zh: "聊個有趣故事或笑話炒熱氣氛", en: "Sharing a fun story or joke" },
-        { key: "D", title: "(D) 推進提案 Pitching", zh: "構思新點子並準備說服關鍵人物", en: "Preparing ideas to win support" }
+      { zh: "Q1. 週一早上開始工作，你最習慣先做哪件事？", en: "What do you usually do first on Monday morning?", options: [
+        { key: "A", title: { zh: "排定計畫", en: "Planning" }, zh: "列出待辦清單，拆解工作步驟", en: "Listing tasks and breaking them down into steps" },
+        { key: "B", title: { zh: "關心夥伴", en: "Connecting" }, zh: "跟同事打招呼，確認大家狀態", en: "Checking in with teammates" },
+        { key: "C", title: { zh: "分享趣事", en: "Energizing" }, zh: "聊個有趣故事或笑話炒熱氣氛", en: "Sharing a fun story or joke" },
+        { key: "D", title: { zh: "推進提案", en: "Pitching" }, zh: "構思新點子並準備說服關鍵人物", en: "Preparing to pitch a new idea" }
       ]},
       { zh: "Q2. 團隊討論卡關時，你最常扮演什麼角色？", en: "When a team gets stuck, what role do you play?", options: [
-        { key: "A", title: "(A) 整理資訊 Organizing", zh: "梳理現況，指出最合理的方向", en: "Clarifying facts and direction" },
-        { key: "B", title: "(B) 傾聽鼓勵 Supporting", zh: "安撫大家情緒，維持團隊士氣", en: "Listening and lifting morale" },
-        { key: "C", title: "(C) 幽默破冰 Ice-breaking", zh: "用生動比喻或幽默感化解僵局", en: "Using humor or vivid stories" },
-        { key: "D", title: "(D) 提出願景 Negotiating", zh: "拋出大膽解方，協調各方達共識", en: "Proposing bold solutions" }
+        { key: "A", title: { zh: "整理資訊", en: "Organizing" }, zh: "梳理現況，指出最合理的方向", en: "Clarifying facts and direction" },
+        { key: "B", title: { zh: "傾聽鼓勵", en: "Supporting" }, zh: "安撫大家情緒，維持團隊士氣", en: "Listening to the team and lifting morale" },
+        { key: "C", title: { zh: "幽默破冰", en: "Breaking the ice" }, zh: "用生動比喻或幽默感化解僵局", en: "Using humor or vivid stories" },
+        { key: "D", title: { zh: "提出願景", en: "Sharing a vision" }, zh: "拋出大膽解方，協調各方達共識", en: "Proposing bold solutions" }
       ]},
       { zh: "Q3. 哪一種工作小成就，最能讓你開心一整天？", en: "Which small win makes your day?", options: [
-        { key: "A", title: "(A) 導回正軌 Organizing", zh: "把混亂的專案整理得井井有條", en: "Bringing order to a messy project" },
-        { key: "B", title: "(B) 助人成長 Inspiring", zh: "你的鼓勵幫同事找到了前進動力", en: "Inspiring others to move forward" },
-        { key: "C", title: "(C) 魅力全開 Captivating", zh: "簡報或分享時逗笑全場、吸引目光", en: "Captivating the room with a great story" },
-        { key: "D", title: "(D) 成功說服 Persuading", zh: "讓難搞的客戶或主管點頭同意提案", en: "Winning over tough stakeholders" }
+        { key: "A", title: { zh: "導回正軌", en: "Organizing" }, zh: "把混亂的專案整理得井井有條", en: "Bringing order to a messy project" },
+        { key: "B", title: { zh: "助人成長", en: "Inspiring" }, zh: "你的鼓勵幫同事找到了前進動力", en: "Inspiring others to move forward" },
+        { key: "C", title: { zh: "魅力全開", en: "Captivating" }, zh: "簡報或分享時逗笑全場、吸引目光", en: "Captivating the room with a great story" },
+        { key: "D", title: { zh: "成功說服", en: "Persuading" }, zh: "讓難搞的客戶或主管點頭同意提案", en: "Winning over tough stakeholders" }
       ]},
       { zh: "Q4. 週五晚上，你最喜歡用哪種方式幫自己充電？", en: "On Friday night, how do you recharge?", options: [
-        { key: "A", title: "(A) 復盤規劃 Planning", zh: "整理本週收穫，思考下一步目標", en: "Reflecting & planning my next goals" },
-        { key: "B", title: "(B) 知心深聊 Connecting", zh: "跟一兩位好友吃飯聊天、互相打氣", en: "Deep chatting with close friends" },
-        { key: "C", title: "(C) 享受娛樂 Enjoying", zh: "看脫口秀、電影或表演放鬆心情", en: "Enjoying shows, comedy, or movies" },
-        { key: "D", title: "(D) 跨界交流 Networking", zh: "參加講座或沙龍吸收新趨勢觀點", en: "Networking and learning new trends" }
+        { key: "A", title: { zh: "復盤規劃", en: "Planning" }, zh: "整理本週收穫，思考下一步目標", en: "Looking back on the week and planning my next steps" },
+        { key: "B", title: { zh: "知心深聊", en: "Connecting" }, zh: "跟一兩位好友吃飯聊天、互相打氣", en: "Having a heartfelt talk with close friends" },
+        { key: "C", title: { zh: "享受娛樂", en: "Unwinding" }, zh: "看脫口秀、電影或表演放鬆心情", en: "Enjoying shows, comedy, or movies" },
+        { key: "D", title: { zh: "跨界交流", en: "Networking" }, zh: "參加講座或沙龍吸收新趨勢觀點", en: "Networking and learning new trends" }
       ]},
-      { zh: "Q5. 如果可以擁有一種「職場與舞台超能力」，你最想要哪一個？", en: "Which superpower do you want most?", options: [
-        { key: "A", title: "(A) 全局羅盤 Master Compass", zh: "在變局中冷靜決策、帶領團隊", en: "Smart decisions in chaos" },
-        { key: "B", title: "(B) 暖心磁場 Warm Magnet", zh: "瞬間讀懂人心，建立深度信任", en: "Building deep trust easily" },
-        { key: "C", title: "(C) 魅力聚光燈 Charisma Spotlight", zh: "一開口就自帶幽默與舞台感染力", en: "Natural stage charm" },
-        { key: "D", title: "(D) 影響力號角 Influence Horn", zh: "用願景與說服力讓大家跟隨你", en: "Persuading with vision" }
+      { zh: "Q5. 如果可以擁有一種「職場與舞台超能力」，你最想要哪一個？", en: "Which superpower would you most like to have at work or on stage?", options: [
+        { key: "A", title: { zh: "全局羅盤", en: "A steady compass" }, zh: "在變局中冷靜決策、帶領團隊", en: "Making sound decisions and guiding a team through change" },
+        { key: "B", title: { zh: "暖心磁場", en: "Warm Magnet" }, zh: "瞬間讀懂人心，建立深度信任", en: "Reading how people feel and quickly earning their trust" },
+        { key: "C", title: { zh: "魅力聚光燈", en: "Stage presence" }, zh: "一開口就自帶幽默與舞台感染力", en: "Winning over an audience with humor and presence" },
+        { key: "D", title: { zh: "影響力號角", en: "A rallying voice" }, zh: "用願景與說服力讓大家跟隨你", en: "Inspiring people to follow your vision" }
       ]},
-      { zh: "Q6. 你希望自己的人生傑作（Masterpiece），帶給別人什麼感覺？", en: "What vibe should your life masterpiece give others?", options: [
-        { key: "A", title: "(A) 穩健指引 Guiding Lighthouse", zh: "像一座在風浪中指引方向的燈塔", en: "Steady and clear" },
-        { key: "B", title: "(B) 溫暖希望 Warm Sunrise", zh: "像一場讓人感到被支持的陽光日出", en: "Uplifting and caring" },
-        { key: "C", title: "(C) 鮮活驚喜 Vibrant Artwork", zh: "像一幅色彩奔放、充滿創意的藝術畫", en: "Joyful and bold" },
-        { key: "D", title: "(D) 宏大遠見 Grand Blueprint", zh: "像一幅描繪未來藍圖的壯闊建築", en: "Inspiring the future" }
+      { zh: "Q6. 你希望自己的人生傑作（Masterpiece），帶給別人什麼感覺？", en: "How would you like your life's masterpiece to make others feel?", options: [
+        { key: "A", title: { zh: "穩健指引", en: "Guiding Lighthouse" }, zh: "像一座在風浪中指引方向的燈塔", en: "Like a lighthouse guiding ships through a storm" },
+        { key: "B", title: { zh: "溫暖希望", en: "Warm Sunrise" }, zh: "像一場讓人感到被支持的陽光日出", en: "Like a sunrise that makes people feel supported" },
+        { key: "C", title: { zh: "鮮活驚喜", en: "Vibrant Artwork" }, zh: "像一幅色彩奔放、充滿創意的藝術畫", en: "Like a vibrant work of art that surprises and delights" },
+        { key: "D", title: { zh: "宏大遠見", en: "Grand Blueprint" }, zh: "像一幅描繪未來藍圖的壯闊建築", en: "Like a bold blueprint that inspires hope for the future" }
       ]}
     ];
 
     const ARCHETYPES = {
-      A: { icon: "🧭", zh: "策略領航員", en: "The Strategic Navigator", ticket: "🔵 藍色入場券", bg: "#EFF6FF", border: "#93C5FD", color: "#1D4ED8", cropClass: "crop-A",
-        traits: ["✨ 邏輯清晰，冷靜決策不慌亂", "🗺️ 擅長在複雜局勢中規劃策略", "🤝 衝突管理與團隊領導力強", "⚠️ 有時過度追求完美與掌控", "💭 想太多、遲遲不踏出第一步"],
+      A: { icon: "🧭", zh: "策略領航員", en: "The Strategic Navigator", ticket: { zh: "🔵 藍色入場券", en: "🔵 Blue ticket" }, bg: "#EFF6FF", border: "#93C5FD", color: "#1D4ED8", cropClass: "crop-A",
+        traits: {
+          zh: ["✨ 邏輯清晰，冷靜決策不慌亂", "🗺️ 擅長在複雜局勢中規劃策略", "🤝 衝突管理與團隊領導力強", "⚠️ 有時過度追求完美與掌控", "💭 想太多、遲遲不踏出第一步"],
+          en: ["✨ You think clearly and stay calm under pressure.", "🗺️ You can map out a plan in a complex situation.", "🤝 You lead teams and help people resolve conflict.", "⚠️ You may expect perfection or try to control every detail.", "💭 Overthinking can make it hard to take the first step."]
+        },
         keywords: ["#Organized", "#ProblemSolver", "#Strategic"] },
-      B: { icon: "🧡", zh: "暖心賦能者", en: "The Empathetic Mentor", ticket: "🟠 暖橘色入場券", bg: "#FFF7ED", border: "#FDBA74", color: "#C2410C", cropClass: "crop-B",
-        traits: ["✨ 高度同理心，傾聽能力極佳", "💡 洞察他人動機，建立深度信任", "🌱 善於在團隊中創造連結與溫暖", "⚠️ 容易受他人期待影響，難以拒絕", "💭 花太多精力照顧別人，忘了為自己發聲"],
+      B: { icon: "🧡", zh: "暖心賦能者", en: "The Empathetic Mentor", ticket: { zh: "🟠 暖橘色入場券", en: "🟠 Orange ticket" }, bg: "#FFF7ED", border: "#FDBA74", color: "#C2410C", cropClass: "crop-B",
+        traits: {
+          zh: ["✨ 高度同理心，傾聽能力極佳", "💡 洞察他人動機，建立深度信任", "🌱 善於在團隊中創造連結與溫暖", "⚠️ 容易受他人期待影響，難以拒絕", "💭 花太多精力照顧別人，忘了為自己發聲"],
+          en: ["✨ You listen closely and understand how others feel.", "💡 You see what motivates people and earn their trust.", "🌱 You help teammates feel connected and supported.", "⚠️ Other people's expectations can make it hard to say no.", "💭 You may spend so much time helping others that you forget to speak up for yourself."]
+        },
         keywords: ["#TeamPlayer", "#GoodListener", "#Empathetic"] },
-      C: { icon: "📖", zh: "魅力說書人", en: "The Charismatic Storyteller", ticket: "🟣 亮紫色入場券", bg: "#FAF5FF", border: "#D8B4FE", color: "#7E22CE", cropClass: "crop-C",
-        traits: ["✨ 天生感染力與幽默感十足", "🎭 擅長用生動故事吸引全場目光", "🎵 肢體語言與節奏感自然流露", "⚠️ 點子豐富，但缺乏結構組織", "💭 逗笑全場，有時卻忘了核心訊息"],
+      C: { icon: "📖", zh: "魅力說書人", en: "The Charismatic Storyteller", ticket: { zh: "🟣 亮紫色入場券", en: "🟣 Purple ticket" }, bg: "#FAF5FF", border: "#D8B4FE", color: "#7E22CE", cropClass: "crop-C",
+        traits: {
+          zh: ["✨ 天生感染力與幽默感十足", "🎭 擅長用生動故事吸引全場目光", "🎵 肢體語言與節奏感自然流露", "⚠️ 點子豐富，但缺乏結構組織", "💭 逗笑全場，有時卻忘了核心訊息"],
+          en: ["✨ Your enthusiasm and humor draw people in.", "🎭 Your stories hold an audience’s attention.", "🎵 Gestures and timing come naturally to you.", "⚠️ You may have more ideas than you can organize.", "💭 A good laugh can sometimes distract from your main point."]
+        },
         keywords: ["#Storyteller", "#Engaging", "#CreativeVibes"] },
-      D: { icon: "🚀", zh: "遠見影響家", en: "The Visionary Influencer", ticket: "🟢 翠綠色入場券", bg: "#ECFDF5", border: "#6EE7B7", color: "#047857", cropClass: "crop-D",
-        traits: ["✨ 前瞻視野與高度說服力", "🔭 擅長協調各方觀點，推動新提案", "🤝 善於凝聚共識，帶動改變", "⚠️ 步伐太快、想得太遠", "💭 有時忽略隊友還沒跟上自己的節奏"],
+      D: { icon: "🚀", zh: "遠見影響家", en: "The Visionary Influencer", ticket: { zh: "🟢 翠綠色入場券", en: "🟢 Green ticket" }, bg: "#ECFDF5", border: "#6EE7B7", color: "#047857", cropClass: "crop-D",
+        traits: {
+          zh: ["✨ 前瞻視野與高度說服力", "🔭 擅長協調各方觀點，推動新提案", "🤝 善於凝聚共識，帶動改變", "⚠️ 步伐太快、想得太遠", "💭 有時忽略隊友還沒跟上自己的節奏"],
+          en: ["✨ You see what's possible and bring others on board.", "🔭 You bring different viewpoints together to move ideas forward.", "🤝 You build consensus and help teams embrace change.", "⚠️ You may move too quickly or look too far ahead.", "💭 You may miss signs that teammates are struggling to keep up."]
+        },
         keywords: ["#Visionary", "#Persuasive", "#GameChanger"] }
     };
 
     let userData = { name: "", email: "" };
     let currentQIndex = 0;
     let userAnswers = [[], [], [], [], [], []];
-    let currentResult = '';
+    let currentResult = null;
+    let locale = 'zh';
+    const languageKey = 'open-house.language';
+    const t = key => MESSAGES[key][locale];
+
+    function setLanguage(language) {
+      locale = language === 'en' ? 'en' : 'zh';
+      const english = locale === 'en';
+      document.documentElement.lang = english ? 'en' : 'zh-TW';
+      document.querySelectorAll('.language-switch').forEach(button => {
+        button.lang = english ? 'zh-TW' : 'en';
+        button.setAttribute('aria-label', english ? '切換至繁體中文' : 'Switch to English');
+        button.querySelector('span').textContent = english ? '繁中' : 'English';
+      });
+      // Only fixed translations contain markup. Names are inserted via textContent.
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.innerHTML = t(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', t(el.dataset.i18nAria));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      document.querySelectorAll('[data-minutes]').forEach(el => {
+        el.textContent = el.dataset.minutes + (english ? ' mins' : ' 分鐘');
+      });
+      if (document.getElementById('view-quiz').classList.contains('active')) renderQuestion();
+      if (document.getElementById('view-result').classList.contains('active')) renderResult();
+    }
+
+    document.querySelectorAll('.language-switch').forEach(button => {
+      button.addEventListener('click', () => {
+        setLanguage(locale === 'zh' ? 'en' : 'zh');
+        try { localStorage.setItem(languageKey, locale); } catch { /* Storage may be disabled. */ }
+      });
+    });
+    let savedLanguage;
+    try { savedLanguage = localStorage.getItem(languageKey); } catch { /* Use the default. */ }
+    setLanguage(savedLanguage);
 
     function goToView(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -321,15 +718,20 @@
       renderQuestion(); goToView('view-quiz');
     }
 
+    function updateProgress(completed) {
+      const total = QUESTIONS.length;
+      const percent = Math.round(completed / total * 100) + '%';
+      document.getElementById('q-counter').textContent = completed === total
+        ? t('completed') : locale === 'zh' ? `第 ${completed + 1} 題 / 共 ${total} 題` : `Question ${completed + 1} / ${total}`;
+      document.getElementById('q-percent').textContent = percent;
+      document.getElementById('q-progress-fill').style.width = percent;
+    }
+
     function renderQuestion() {
       const q = QUESTIONS[currentQIndex];
       const currentRanking = userAnswers[currentQIndex];
-      document.getElementById('q-counter').textContent = `Question ${currentQIndex + 1} / 6`;
-      const pct = Math.round(((currentQIndex + 1) / 6) * 100);
-      document.getElementById('q-percent').textContent = `${pct}%`;
-      document.getElementById('q-progress-fill').style.width = `${pct}%`;
-      document.getElementById('q-title-zh').textContent = q.zh;
-      document.getElementById('q-title-en').textContent = q.en;
+      updateProgress(currentQIndex);
+      document.getElementById('q-title').textContent = locale === 'zh' ? q.zh : `Q${currentQIndex + 1}. ${q.en}`;
       const container = document.getElementById('options-container');
       container.innerHTML = '';
       q.options.forEach(opt => {
@@ -338,13 +740,13 @@
         const card = document.createElement('div');
         card.className = 'option-card' + (rankNum ? ' selected' : '');
         card.onclick = () => toggleOptionRank(opt.key);
-        card.innerHTML = `<div class="option-text"><div class="option-title">${opt.title}</div><div class="option-desc-zh">${opt.zh}</div><div class="option-desc-en">${opt.en}</div></div><div class="rank-circle ${rankNum ? 'rank-' + rankNum : ''}">${rankNum ? rankNum : ''}</div>`;
+        card.innerHTML = `<div class="option-text"><div class="option-title">(${opt.key}) ${opt.title[locale]}</div><div class="option-desc">${opt[locale]}</div></div><div class="rank-circle ${rankNum ? 'rank-' + rankNum : ''}">${rankNum ? rankNum : ''}</div>`;
         container.appendChild(card);
       });
       document.getElementById('btn-prev').style.visibility = currentQIndex === 0 ? 'hidden' : 'visible';
       const nextBtn = document.getElementById('btn-next');
       nextBtn.disabled = currentRanking.length < 4;
-      nextBtn.textContent = currentQIndex === 5 ? '看測驗結果 💡' : '下一題 ➔';
+      nextBtn.textContent = currentQIndex === QUESTIONS.length - 1 ? t('results') : t('next');
     }
 
     function toggleOptionRank(key) {
@@ -358,7 +760,12 @@
     function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
     function nextQuestion() {
       if (userAnswers[currentQIndex].length < 4) return;
-      if (currentQIndex < 5) { currentQIndex++; renderQuestion(); } else { calculateAndShowResult(); }
+      if (currentQIndex < QUESTIONS.length - 1) {
+        currentQIndex++;
+        renderQuestion();
+      } else {
+        calculateAndShowResult();
+      }
     }
 
     function calculateAndShowResult() {
@@ -372,22 +779,34 @@
         const bTieBonus = (b === q3First ? 1 : 0) + (b === q5First ? 1 : 0);
         return bTieBonus - aTieBonus;
       });
-      const primaryKey = sortedKeys[0]; const secondaryKey = sortedKeys[1];
-      const primary = ARCHETYPES[primaryKey]; const secondary = ARCHETYPES[secondaryKey];
-      document.getElementById('res-greeting').textContent = `Hi ${userData.name}！你的主天賦原型是`;
+      const [primaryKey, secondaryKey] = sortedKeys;
+      currentResult = { primaryKey, secondaryKey };
+      renderResult();
+      goToView('view-result');
+      // Keep the sheet's existing category names regardless of the display language.
+      sendToGoogleSheet({
+        timestamp: new Date().toISOString(), name: userData.name, email: userData.email,
+        primaryKey, primaryType: ARCHETYPES[primaryKey].zh,
+        secondaryKey, secondaryType: ARCHETYPES[secondaryKey].zh,
+        scoreA: scores.A, scoreB: scores.B, scoreC: scores.C, scoreD: scores.D
+      });
+    }
+
+    function renderResult() {
+      updateProgress(QUESTIONS.length);
+      const primary = ARCHETYPES[currentResult.primaryKey];
+      const secondary = ARCHETYPES[currentResult.secondaryKey];
+      document.getElementById('res-greeting').textContent = t('greeting').replace('{name}', () => userData.name);
       const heroBox = document.getElementById('res-hero-box');
       heroBox.style.background = primary.bg; heroBox.style.borderColor = primary.border; heroBox.style.color = primary.color;
-      document.getElementById('res-visual-container').innerHTML = `<div class="archetype-crop-frame ${primary.cropClass}"><img src="./四大類人格.jpg" alt="${primary.zh} 主視覺" /></div>`;
-      document.getElementById('res-name-zh').textContent = `【${primary.zh}】`;
-      document.getElementById('res-name-en').textContent = primary.en;
-      document.getElementById('res-ticket').textContent = `報到領取：${primary.ticket}`;
-      document.getElementById('res-secondary').textContent = `${secondary.icon} ${secondary.zh}`;
-      const visibleTraits = primary.traits.slice(0, 3).map(t => `<div class="trait-row">${t}</div>`).join('');
-      const peekTrait = primary.traits[3] ? `<div class="traits-peek-wrap"><div class="trait-row">${primary.traits[3]}</div></div>` : '';
-      document.getElementById('res-traits').innerHTML = `<div class="traits-label">你的天賦光譜</div>${visibleTraits}${peekTrait}<div class="traits-lock-cta">🔒 完整分析・工作坊現場解鎖</div>`;
-      currentResult = primaryKey;
-      goToView('view-result');
-      sendToGoogleSheet({ timestamp: new Date().toISOString(), name: userData.name, email: userData.email, primaryKey: primaryKey, primaryType: primary.zh, secondaryKey: secondaryKey, secondaryType: secondary.zh, scoreA: scores.A, scoreB: scores.B, scoreC: scores.C, scoreD: scores.D });
+      document.getElementById('res-visual-container').innerHTML = `<div class="archetype-crop-frame ${primary.cropClass}"><img src="./四大類人格.jpg" alt="${primary[locale]}" /></div>`;
+      document.getElementById('res-name').textContent = primary[locale];
+      document.getElementById('res-ticket').textContent = t('ticket') + primary.ticket[locale];
+      document.getElementById('res-secondary').textContent = `${secondary.icon} ${secondary[locale]}`;
+      const traits = primary.traits[locale];
+      const visibleTraits = traits.slice(0, 3).map(text => `<div class="trait-row">${text}</div>`).join('');
+      const peekTrait = `<div class="traits-peek-wrap"><div class="trait-row">${traits[3]}</div></div>`;
+      document.getElementById('res-traits').innerHTML = `<div class="traits-label">${t('traits')}</div>${visibleTraits}${peekTrait}<div class="traits-lock-cta">${t('unlock')}</div>`;
     }
 
     function sendToGoogleSheet(payload) {
@@ -395,7 +814,7 @@
       fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(err => console.error("傳送至 Google Sheet 失敗：", err));
     }
 
-    function restartQuiz() { userAnswers = [[], [], [], [], [], []]; currentQIndex = 0; goToView('view-home'); }
+    function restartQuiz() { currentResult = null; userAnswers = [[], [], [], [], [], []]; currentQIndex = 0; goToView('view-home'); }
   </script>
 </body>
 </html>
