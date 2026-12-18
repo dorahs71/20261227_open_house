@@ -269,7 +269,10 @@
     .rank-1 { background: #004C97; } .rank-2 { background: #772432; } .rank-3 { background: #D4A017; } .rank-4 { background: #64748B; }
     .nav-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
     .result-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
-    .result-card-hero { border-radius: 22px; padding: 26px 20px; text-align: center; margin-bottom: 20px; border: 2px solid transparent; }
+    .result-card-hero {
+      border-radius: 22px; padding: 26px 20px; text-align: center; margin-bottom: 20px;
+      background: var(--type-bg); color: var(--type-color); border: 2px solid var(--type-border);
+    }
     .archetype-crop-frame {
       width: 150px; height: 225px; margin: 0 auto 14px auto; border-radius: 18px; overflow: hidden;
       border: 3px solid #FFFFFF;
@@ -287,9 +290,31 @@
     .crop-D img { margin-left: -300%; }
     .result-name { font-size: 28px; font-weight: 900; margin-bottom: 14px; }
     .ticket-pill { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-    .secondary-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
-    .traits-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 18px; padding: 16px 18px 14px; margin-bottom: 18px; }
-    .traits-label { font-size: 14px; font-weight: 800; color: var(--tm-blue-dark); margin-bottom: 10px; }
+    .icebreaker { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--type-border); }
+    .icebreaker h2 { font-size: 14px; }
+    #res-keywords { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; list-style: none; font-size: 14px; font-weight: 800; }
+    .traits-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 18px; padding: 16px 18px; margin-bottom: 18px; }
+    .traits-label { font-size: 16px; font-weight: 800; color: var(--tm-blue-dark); margin-bottom: 10px; text-wrap: balance; }
+    .traits-box p { font-size: 14px; line-height: 1.65; color: #334155; margin-top: 5px; }
+    #res-intelligences { font-size: 15px; line-height: 1.6; color: var(--type-color); text-wrap: balance; }
+    .pathways { background: var(--type-bg); border-color: var(--type-border); }
+    #res-pathways { list-style: none; counter-reset: path; }
+    #res-pathways li { counter-increment: path; position: relative; padding-left: 34px; }
+    #res-pathways li + li { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--type-border); }
+    #res-pathways li::before {
+      content: counter(path); position: absolute; left: 0; width: 24px; line-height: 24px; text-align: center;
+      border-radius: 50%; background: var(--type-color); color: white; font-size: 13px; font-weight: 800;
+    }
+    #res-pathways h3 { font-size: 16px; line-height: 1.5; color: var(--type-color); }
+    #res-pathways h3 span { display: block; font-size: 14px; }
+    .secondary-box { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
+    .secondary-box h2 { margin: 0; }
+    #res-secondary { font-size: 15px; }
+    @media (max-width: 380px) {
+      .result-card-hero, .traits-box { padding: 14px 12px; }
+      #res-pathways li { padding-left: 28px; }
+      #res-pathways li::before { width: 21px; line-height: 21px; }
+    }
     .trait-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; font-size: 14px; font-weight: 600; color: #334155; border-bottom: 1px solid #F1F5F9; line-height: 1.45; }
     .trait-row:last-of-type { border-bottom: none; }
     .screenshot-tip { display: flex; align-items: flex-start; gap: 12px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
@@ -307,13 +332,12 @@
       position: static; margin-left: auto; border-color: #FFFFFF80; padding: 6px 10px;
       background: transparent; color: white; font-size: 13px;
     }
-    .instruction-tip, .secondary-box { gap: 10px; }
+    .instruction-tip { gap: 10px; }
     .reset-link { flex: none; }
     .nav-btns .btn { padding-inline: 8px; }
     html:lang(en) .hero-subtitle { letter-spacing: 0; }
     html:lang(en) .hook-copy h2 { text-wrap: balance; }
     html:lang(en) .result-name { font-size: clamp(20px, 5vw, 26px); }
-    html:lang(en) .secondary-box { flex-wrap: wrap; }
     html:lang(en) .badge-host { font-size: clamp(10px, 3.1vw, 15px); }
     @media (max-width: 700px) {
       .language-switch { top: 12px; right: 12px; padding: 8px 10px; font-size: 13px; gap: 4px; }
@@ -458,14 +482,33 @@
           <div id="res-visual-container" class="archetype-crop-frame">
             <img data-src="./results.webp" alt="">
           </div>
-          <div id="res-name" class="result-name"></div>
+          <h1 id="res-name" class="result-name"></h1>
           <div id="res-ticket" class="ticket-pill"></div>
+          <section class="icebreaker">
+            <h2 data-i18n="icebreaker">現場破冰 Hashtags</h2>
+            <ul id="res-keywords" lang="en"></ul>
+          </section>
         </div>
-        <div id="res-traits" class="traits-box"></div>
-        <div class="secondary-box">
-          <span style="color:#64748B; font-weight:700;" data-i18n="secondary">✨ 次要天賦原型</span>
-          <strong id="res-secondary" style="color:#0F172A;"></strong>
-        </div>
+        <section class="traits-box">
+          <h2 class="traits-label" data-i18n="traits">你的優勢與盲點</h2>
+          <div id="res-traits"></div>
+        </section>
+        <section class="traits-box">
+          <h2 class="traits-label" data-i18n="intelligences">對應的八大多元智能</h2>
+          <strong id="res-intelligences"></strong>
+          <p id="res-example"></p>
+        </section>
+        <section class="traits-box pathways">
+          <h2 class="traits-label" data-i18n="pathways">推薦的 Toastmasters Pathways</h2>
+          <ol id="res-pathways"></ol>
+        </section>
+        <section class="traits-box">
+          <div class="secondary-box">
+            <h2 class="traits-label" data-i18n="secondary">✨ 次要天賦原型</h2>
+            <strong id="res-secondary"></strong>
+          </div>
+          <p data-i18n="warmup">破冰時，找一位主天賦是這個類型的夥伴，各挑一個最像自己的 Hashtag，分享背後的小故事。</p>
+        </section>
         <div class="screenshot-tip">
           <div class="screenshot-tip-icon">📸</div>
           <div class="screenshot-tip-text" data-i18n="screenshot">截圖保存測驗結果，報到時出示截圖即可領取對應顏色的入場券。</div>
@@ -550,6 +593,10 @@
       rank: {"zh": "請依「最像你 (1)」到「最不像你 (4)」依序點擊", "en": "Tap in order from most like you (1) to least like you (4)."},
       reset: {"zh": "重新排序", "en": "Reset"},
       previous: {"zh": "上一題", "en": "Back"},
+      icebreaker: {"zh": "現場破冰 Hashtags", "en": "Icebreaker hashtags"},
+      intelligences: {"zh": "對應的八大多元智能", "en": "Your strengths among the eight intelligences"},
+      pathways: {"zh": "推薦的 Toastmasters Pathways", "en": "Recommended Toastmasters Pathways"},
+      warmup: {"zh": "破冰時，找一位主天賦是這個類型的夥伴，各挑一個最像自己的 Hashtag，分享背後的小故事。", "en": "During the icebreaker, find someone with this primary talent. Each of you can pick a hashtag that fits you and share the story behind it."},
       secondary: {"zh": "✨ 次要天賦原型", "en": "✨ Secondary talent"},
       screenshot: {"zh": "截圖保存測驗結果，報到時出示截圖即可領取對應顏色的入場券。", "en": "Take a screenshot of your result and show it at check-in to collect your color-coded ticket."},
       restart: {"zh": "🔄 重新測驗", "en": "🔄 Retake the quiz"},
@@ -611,31 +658,101 @@
       ]}
     ];
 
+    const visionaryCommunication = {
+      name: "Visionary Communication", title: "遠見溝通",
+      zh: "練習把長期願景說清楚，讓團隊理解策略方向，一起推動創新計畫。",
+      en: "Practice explaining a long-term vision so your team understands the strategy and can put new ideas into action."
+    };
+
     const ARCHETYPES = {
       A: { icon: "🧭", zh: "策略領航員", en: "The Strategic Navigator", ticket: { zh: "🔵 藍色入場券", en: "🔵 Blue ticket" }, bg: "#EFF6FF", border: "#93C5FD", color: "#1D4ED8", cropClass: "crop-A",
         traits: {
           zh: ["✨ 邏輯清晰，冷靜決策不慌亂", "🗺️ 擅長在複雜局勢中規劃策略", "🤝 衝突管理與團隊領導力強", "⚠️ 有時過度追求完美與掌控", "💭 想太多、遲遲不踏出第一步"],
           en: ["✨ You think clearly and stay calm under pressure.", "🗺️ You can map out a plan in a complex situation.", "🤝 You lead teams and help people resolve conflict.", "⚠️ You may expect perfection or try to control every detail.", "💭 Overthinking can make it hard to take the first step."]
         },
-        keywords: ["#Organized", "#ProblemSolver", "#Strategic"] },
+        keywords: ["#Organized", "#ProblemSolver", "#Strategic"],
+        intelligences: { zh: "邏輯數學智能、內省智能", en: "Logical-mathematical and intrapersonal" },
+        example: {
+          zh: "專案卡關時，你會先拆解問題，也會回頭檢視自己的判斷，找出下一步。",
+          en: "When a project stalls, you break down the problem and question your own assumptions before deciding what to do next."
+        },
+        pathways: [
+          {
+            name: "Dynamic Leadership", title: "動態領導",
+            zh: "從規劃策略、協調衝突到談判，練習在組織變動時帶領團隊前進。",
+            en: "Practice planning, resolving conflicts and negotiating as you lead a team through change."
+          },
+          visionaryCommunication
+        ]
+      },
       B: { icon: "🧡", zh: "暖心賦能者", en: "The Empathetic Mentor", ticket: { zh: "🟠 暖橘色入場券", en: "🟠 Orange ticket" }, bg: "#FFF7ED", border: "#FDBA74", color: "#C2410C", cropClass: "crop-B",
         traits: {
           zh: ["✨ 高度同理心，傾聽能力極佳", "💡 洞察他人動機，建立深度信任", "🌱 善於在團隊中創造連結與溫暖", "⚠️ 容易受他人期待影響，難以拒絕", "💭 花太多精力照顧別人，忘了為自己發聲"],
           en: ["✨ You listen closely and understand how others feel.", "💡 You see what motivates people and earn their trust.", "🌱 You help teammates feel connected and supported.", "⚠️ Other people's expectations can make it hard to say no.", "💭 You may spend so much time helping others that you forget to speak up for yourself."]
         },
-        keywords: ["#TeamPlayer", "#GoodListener", "#Empathetic"] },
+        keywords: ["#TeamPlayer", "#GoodListener", "#Empathetic"],
+        intelligences: { zh: "人際智能、語文智能", en: "Interpersonal and linguistic" },
+        example: {
+          zh: "夥伴遇到挫折時，你能聽出他在意的事，再用貼切的話幫他說出心裡的想法。",
+          en: "When a teammate feels discouraged, you listen for what matters to them and help them put it into words."
+        },
+        pathways: [
+          {
+            name: "Motivational Strategies", title: "激勵策略",
+            zh: "學習了解夥伴的動機，透過一對一的指導建立信任，找出激勵團隊的方法。",
+            en: "Learn what motivates your teammates, build trust through mentoring and find ways to encourage the whole team."
+          },
+          {
+            name: "Presentation Mastery", title: "精通演講",
+            zh: "練習用故事、手勢和聲音變化表達想法，讓你在眾人面前也能自信地為自己發聲。",
+            en: "Use stories, gestures and vocal variety to speak up for yourself with confidence in front of an audience."
+          }
+        ]
+      },
       C: { icon: "📖", zh: "魅力說書人", en: "The Charismatic Storyteller", ticket: { zh: "🟣 亮紫色入場券", en: "🟣 Purple ticket" }, bg: "#FAF5FF", border: "#D8B4FE", color: "#7E22CE", cropClass: "crop-C",
         traits: {
           zh: ["✨ 天生感染力與幽默感十足", "🎭 擅長用生動故事吸引全場目光", "🎵 肢體語言與節奏感自然流露", "⚠️ 點子豐富，但缺乏結構組織", "💭 逗笑全場，有時卻忘了核心訊息"],
           en: ["✨ Your enthusiasm and humor draw people in.", "🎭 Your stories hold an audience’s attention.", "🎵 Gestures and timing come naturally to you.", "⚠️ You may have more ideas than you can organize.", "💭 A good laugh can sometimes distract from your main point."]
         },
-        keywords: ["#Storyteller", "#Engaging", "#CreativeVibes"] },
+        keywords: ["#Storyteller", "#Engaging", "#CreativeVibes"],
+        intelligences: { zh: "語文智能、音樂智能、空間智能", en: "Linguistic, musical and spatial" },
+        example: {
+          zh: "分享一段旅行見聞時，你會用鮮明的字句描繪場景，再用語調和停頓帶出故事的轉折。",
+          en: "When you tell a travel story, you paint a scene with words and use your voice and pauses to set up a surprise."
+        },
+        pathways: [
+          {
+            name: "Engaging Humor", title: "魅力幽默",
+            zh: "練習鋪陳笑點、掌握停頓與節奏，讓幽默自然融入演講，也讓聽眾記住重點。",
+            en: "Practice setting up a joke and timing the punchline so your humor helps the audience remember your message."
+          },
+          {
+            name: "Presentation Mastery", title: "精通演講",
+            zh: "練習安排故事結構，搭配肢體語言與聲音變化，讓聽眾跟著你的故事走。",
+            en: "Give your story a clear structure and use movement and vocal variety to keep your audience engaged."
+          }
+        ]
+      },
       D: { icon: "🚀", zh: "遠見影響家", en: "The Visionary Influencer", ticket: { zh: "🟢 翠綠色入場券", en: "🟢 Green ticket" }, bg: "#ECFDF5", border: "#6EE7B7", color: "#047857", cropClass: "crop-D",
         traits: {
           zh: ["✨ 前瞻視野與高度說服力", "🔭 擅長協調各方觀點，推動新提案", "🤝 善於凝聚共識，帶動改變", "⚠️ 步伐太快、想得太遠", "💭 有時忽略隊友還沒跟上自己的節奏"],
           en: ["✨ You see what's possible and bring others on board.", "🔭 You bring different viewpoints together to move ideas forward.", "🤝 You build consensus and help teams embrace change.", "⚠️ You may move too quickly or look too far ahead.", "💭 You may miss signs that teammates are struggling to keep up."]
         },
-        keywords: ["#Visionary", "#Persuasive", "#GameChanger"] }
+        keywords: ["#Visionary", "#Persuasive", "#GameChanger"],
+        intelligences: { zh: "人際智能、邏輯數學智能、空間智能", en: "Interpersonal, logical-mathematical and spatial" },
+        example: {
+          zh: "大家對新提案意見不同時，你會整理各方需求，畫出可行的方案，讓夥伴看見共同目標。",
+          en: "When people disagree on a proposal, you sort through their needs and sketch a plan that makes the shared goal clear."
+        },
+        pathways: [
+          {
+            name: "Persuasive Influence", title: "說服影響",
+            zh: "練習在意見分歧時談判，回應各方的顧慮，說服關鍵人物並建立共識。",
+            en: "Practice negotiating when opinions differ, addressing concerns and building agreement among decision-makers."
+          },
+          visionaryCommunication
+        ]
+      }
     };
 
     let currentQIndex = 0;
@@ -768,16 +885,25 @@
       updateProgress(QUESTIONS.length);
       const primary = ARCHETYPES[currentResult.primaryKey];
       const secondary = ARCHETYPES[currentResult.secondaryKey];
-      const heroBox = document.getElementById('res-hero-box');
-      heroBox.style.background = primary.bg; heroBox.style.borderColor = primary.border; heroBox.style.color = primary.color;
+      const resultStyle = document.getElementById('view-result').style;
+      resultStyle.setProperty('--type-bg', primary.bg);
+      resultStyle.setProperty('--type-border', primary.border);
+      resultStyle.setProperty('--type-color', primary.color);
       const visual = document.getElementById('res-visual-container');
       visual.className = `archetype-crop-frame ${primary.cropClass}`;
       visual.querySelector('img').alt = primary[locale];
       document.getElementById('res-name').textContent = primary[locale];
       document.getElementById('res-ticket').textContent = t('ticket') + primary.ticket[locale];
       document.getElementById('res-secondary').textContent = `${secondary.icon} ${secondary[locale]}`;
-      const traits = primary.traits[locale].map(text => `<div class="trait-row">${text}</div>`).join('');
-      document.getElementById('res-traits').innerHTML = `<div class="traits-label">${t('traits')}</div>${traits}`;
+      document.getElementById('res-keywords').innerHTML = primary.keywords.map(tag => `<li>${tag}</li>`).join('');
+      document.getElementById('res-traits').innerHTML = primary.traits[locale].map(text => `<div class="trait-row">${text}</div>`).join('');
+      document.getElementById('res-intelligences').textContent = primary.intelligences[locale];
+      document.getElementById('res-example').textContent = primary.example[locale];
+      document.getElementById('res-pathways').innerHTML = primary.pathways.map(path => `
+        <li>
+          <h3 lang="en">${path.name}${locale === 'zh' ? `<span lang="zh-TW">${path.title}</span>` : ''}</h3>
+          <p>${path[locale]}</p>
+        </li>`).join('');
     }
   </script>
 </body>
