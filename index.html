@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Discover Your Talent – 1 分鐘測出你的職場天賦原型" />
-  <meta property="og:description" content="你不是不夠好，只是還沒找到對的位置！立即解鎖你的專屬天賦光譜，報名 12/27 Premium & BID Toastmasters 工作坊。" />
+  <meta property="og:description" content="12/27 Premium &amp; BID Toastmasters Open House｜玩 6 題心理測驗，探索你的職場天賦，也能隨時查看活動流程。" />
   <meta property="og:image" content="https://dorahs71.github.io/20261227_open_house/results.webp" />
   <meta property="og:image:type" content="image/webp" />
   <meta property="og:image:width" content="1024" />
@@ -114,12 +114,6 @@
     }
     .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .home-actions .btn { margin: 0; padding: 12px 10px; }
-    .agenda-open {
-      display: inline-flex; gap: 7px; align-items: center; justify-content: center;
-      margin-top: 14px; padding: 8px 15px; border-radius: 24px; border: 1px solid #9EAFBE;
-      background: #FFFFFFA6; color: var(--tm-blue-dark); font-family: inherit; font-weight: 700; font-size: 14px; line-height: 1.4; cursor: pointer;
-    }
-    .agenda-open:hover { background: white; border-color: var(--tm-blue); }
     @media (min-width: 701px) and (max-height: 690px) {
       body:has(#view-home.active) { padding-block: 5vh 10px; }
       .container:has(#view-home.active) .tm-logo { width: clamp(76px, 14vh, 96px); }
@@ -130,44 +124,78 @@
       .talent-preview { width: clamp(190px, 87vh - 273px, 284px); }
       .home-actions .btn { padding-block: 11px; }
     }
-    @media (max-width: 700px) {
-      body:has(#view-home.active) { min-height: 100svh; padding: 18px 12px 14px; }
-      .container:has(#view-home.active) { max-width: 490px; }
-      .container:has(#view-home.active) .tm-logo { width: clamp(82px, 12svh, 116px); }
-      .container:has(#view-home.active) .top-bar { gap: 6px; }
-      .container:has(#view-home.active) .badge-host { padding-block: 6px; margin-bottom: 10px; }
-      .card:has(#view-home.active) { padding: 13px 12px; }
-      .hero-title { font-size: clamp(16px, 4.95vw, 24px); }
-      .hero-subtitle { font-size: clamp(12px, 3.4vw, 15px); }
-      .hook-box { display: flex; flex-direction: column; gap: 3px; padding: 9px 4px; margin: 9px 0; }
-      .hook-copy { display: contents; }
-      .hook-copy h2 { font-size: 16px; margin: 0; }
-      .hook-copy p { font-size: 14px; line-height: 1.5; }
-      .talent-preview { order: 1; width: min(100%, 78svh - 327px, 384px); }
-      .agenda-open { order: 2; margin: 0; }
-      .home-actions { gap: 8px; grid-template-columns: 1fr 1.24fr; }
-      .home-actions .btn { font-size: clamp(13px, 3.7vw, 16px); padding: 13px 2px; border-radius: 12px; }
-    }
-    @media (max-width: 700px) and (max-height: 780px) {
-      body:has(#view-home.active) { padding: 16px 12px 12px; }
-      .card:has(#view-home.active) { padding: 12px; }
-      .hook-box { padding-block: 8px; margin: 8px 0; }
-      .hook-lead { display: none; }
-      .talent-preview { width: min(100%, 86svh - 352px); }
-      .home-actions .btn { padding-block: 10px; }
-    }
-    @media (max-width: 700px) and (max-height: 640px) {
-      .container:has(#view-home.active) .tm-logo { width: 68px; }
-      .container:has(#view-home.active) .badge-host { margin-bottom: 7px; }
-      .gradient-text, .hero-subtitle { display: none; }
-      .hero-title { font-size: 19px; }
-      .talent-preview { width: min(100%, 88svh - 312px); }
-      .hook-copy p { font-size: 13px; }
-    }
     @media (min-width: 701px) and (max-height: 560px) {
       .container:has(#view-home.active) .tm-logo { width: 68px; }
       .container:has(#view-home.active) .badge-host { margin-bottom: 7px; }
       .gradient-text, .hero-subtitle { display: none; }
+    }
+    @media (max-width: 700px), (max-height: 500px) and (max-width: 960px) and (pointer: coarse) {
+      .home-actions { grid-template-columns: 1fr; gap: 8px; }
+      .home-actions .btn { min-height: 44px; font-size: 16px; padding: 10px; border-radius: 12px; }
+    }
+    @media (max-width: 700px) {
+      /* Reserve room for the text and both actions. Only the square artwork shrinks. */
+      body:has(#view-home.active) { min-height: 100svh; padding: 14px 12px; }
+      .container:has(#view-home.active), .card:has(#view-home.active), #view-home.active, .hook-box {
+        display: flex; flex-direction: column; min-height: 0;
+      }
+      .container:has(#view-home.active) { max-width: 490px; max-height: calc(100svh - 28px); }
+      .container:has(#view-home.active) .top-bar { flex: none; gap: 5px; }
+      .container:has(#view-home.active) .tm-logo { width: clamp(64px, 11svh, 116px); }
+      .container:has(#view-home.active) .badge-host { padding-block: 6px; margin-bottom: 10px; }
+      .card:has(#view-home.active) { padding: 12px; }
+      .hero-title { font-size: clamp(16px, 4.95vw, 24px); }
+      .hero-subtitle { font-size: clamp(12px, 3.4vw, 15px); }
+      .hook-box { gap: 4px; padding: 8px 4px; margin: 9px 0; }
+      .hook-copy { flex: none; }
+      .hook-copy h2 { font-size: 16px; margin-bottom: 3px; }
+      .hook-copy p { font-size: 14px; line-height: 1.5; }
+      .talent-preview {
+        order: 1; width: auto; aspect-ratio: 1; height: min(100vw - 58px, 384px); min-height: 128px;
+      }
+      .talent-illustration { position: absolute; inset: 0; }
+      @container (max-width: 175px) {
+        .role-name { font-size: 8cqw; }
+      }
+      .home-actions { flex: none; }
+    }
+    @media (max-width: 700px) and (max-height: 740px) {
+      .hook-box { padding-block: 5px; margin: 6px 0; }
+      .hook-copy p { font-size: 13px; line-height: 1.4; }
+      .container:has(#view-home.active) .badge-host { margin-bottom: 6px; padding-block: 4px; }
+      .home-actions .btn { padding-block: 8px; }
+    }
+    @media (max-width: 700px) and (max-height: 640px) {
+      .gradient-text, .hero-subtitle { display: none; }
+      .hero-title { font-size: 18px; margin: 0; }
+    }
+    @media (max-height: 560px) and (orientation: portrait) {
+      body:has(#view-home.active) { padding-block: 6px; }
+      .container:has(#view-home.active) { max-height: calc(100svh - 12px); }
+      .container:has(#view-home.active) .tm-logo { width: 52px; }
+      .card:has(#view-home.active) { padding: 8px; }
+      .hook-box { margin: 4px 0; padding-block: 3px; }
+      .home-actions { gap: 5px; }
+    }
+    @media (max-width: 700px) and (max-height: 500px) and (orientation: landscape),
+           (max-width: 960px) and (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
+      body:has(#view-home.active) { min-height: 100svh; padding: 6px 10px; }
+      .container:has(#view-home.active) { max-width: 780px; max-height: none; }
+      .container:has(#view-home.active) .top-bar { flex-direction: row; justify-content: center; margin-bottom: 5px; }
+      .container:has(#view-home.active) .tm-logo { width: 48px; margin: 0; }
+      .container:has(#view-home.active) .badge-host { margin: 0; font-size: 12px; }
+      .card:has(#view-home.active) { padding: 10px; }
+      #view-home.active { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 5px 12px; }
+      .gradient-text, .hero-subtitle { display: none; }
+      .hero-title { font-size: 18px; margin: 0; }
+      .hook-box { display: contents; }
+      .hook-copy h2 { font-size: 15px; margin-bottom: 3px; }
+      .hook-copy p { font-size: 13px; line-height: 1.4; }
+      .talent-preview { grid-area: 1 / 1 / 4 / 2; width: min(37vw, 100svh - 90px, 300px); height: auto; aspect-ratio: 1; }
+      .home-actions .btn { padding-block: 7px; }
+    }
+    @media (max-width: 620px) and (max-height: 500px) and (orientation: landscape) {
+      .container:has(#view-home.active) .top-bar { justify-content: flex-start; }
     }
     /* The schedule scrolls independently while its close button stays in view. */
     html:has(dialog[open]) { overflow: hidden; }
@@ -198,6 +226,7 @@
     .agenda-content li:last-child { border-bottom: none; }
     .agenda-time { color: var(--tm-blue); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
     .agenda-content strong { font-size: 16px; }
+    .agenda-coach { display: block; margin-top: 4px; font-size: 14px; color: #52657C; }
     .agenda-time small { display: block; color: #52657C; font-weight: 500; font-size: 13px; }
     .agenda-note { margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: #FFF5DC; color: #734611; font-size: 14px; line-height: 1.6; }
     @media (max-width: 600px) {
@@ -214,23 +243,12 @@
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: linear-gradient(135deg, #004C97 0%, #003570 100%); color: #FFFFFF; box-shadow: 0 10px 25px rgba(0, 76, 151, 0.35); margin-bottom: 14px; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 76, 151, 0.45); }
-    .btn-accupass { background: linear-gradient(135deg, #FACC15 0%, #D4A017 100%); color: #1E3A5F; box-shadow: 0 10px 25px rgba(212, 160, 23, 0.4); }
-    .btn-accupass:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(212, 160, 23, 0.55); }
-    .workshop-cta-box .btn-accupass { animation: pulseGlow 2s ease-in-out infinite; }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 8px 20px rgba(212, 160, 23, 0.45), 0 0 0 0 rgba(250, 204, 21, 0); }
-      50% { box-shadow: 0 8px 28px rgba(212, 160, 23, 0.7), 0 0 28px 10px rgba(250, 204, 21, 0.5), 0 0 60px 20px rgba(212, 160, 23, 0.2); }
-    }
+    .btn-agenda { background: linear-gradient(135deg, #FACC15 0%, #D4A017 100%); color: #1E3A5F; box-shadow: 0 10px 25px rgba(212, 160, 23, 0.4); }
+    .btn-agenda:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(212, 160, 23, 0.55); }
+    #view-result .btn-agenda { margin-bottom: 14px; }
     .btn-secondary { background: #F1F5F9; color: #475569; font-size: 15px; padding: 13px 20px; }
     .btn-secondary:hover { background: #E2E8F0; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
-    .section-title { font-size: 22px; font-weight: 900; text-align: center; margin-bottom: 8px; color: #0F172A; }
-    .section-desc { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 24px; line-height: 1.5; }
-    .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #334155; }
-    .form-input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid #E2E8F0; font-size: 16px; font-family: inherit; transition: border-color 0.2s; background: #F8FAFC; }
-    .form-input:focus { outline: none; border-color: #004C97; background: #FFFFFF; }
-    .error-msg { color: #EF4444; font-size: 13px; font-weight: 600; margin-top: 6px; display: none; }
     .progress-wrap { display: none; margin-bottom: 20px; }
     .card:has(#view-quiz.active, #view-result.active) .progress-wrap { display: block; }
     .progress-header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 8px; }
@@ -270,16 +288,10 @@
     .result-name { font-size: 28px; font-weight: 900; margin-bottom: 14px; }
     .ticket-pill { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
     .secondary-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
-    .workshop-cta-box { background: linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 100%); border: 1.5px solid #FDBA74; border-radius: 18px; padding: 20px; margin-bottom: 20px; text-align: center; }
-    .workshop-cta-box h3 { font-size: 17px; font-weight: 900; color: #9A3412; margin-bottom: 8px; }
-    .workshop-cta-box p { font-size: 14px; color: #7C2D12; line-height: 1.6; margin-bottom: 16px; }
     .traits-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 18px; padding: 16px 18px 14px; margin-bottom: 18px; }
-    .traits-label { font-size: 11px; font-weight: 800; color: #94A3B8; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+    .traits-label { font-size: 14px; font-weight: 800; color: var(--tm-blue-dark); margin-bottom: 10px; }
     .trait-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; font-size: 14px; font-weight: 600; color: #334155; border-bottom: 1px solid #F1F5F9; line-height: 1.45; }
     .trait-row:last-of-type { border-bottom: none; }
-    .traits-peek-wrap { position: relative; overflow: hidden; max-height: 38px; }
-    .traits-peek-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(248,250,252,0.2), #F8FAFC 85%); pointer-events: none; }
-    .traits-lock-cta { text-align: center; margin-top: 10px; font-size: 13px; font-weight: 800; color: #772432; }
     .screenshot-tip { display: flex; align-items: flex-start; gap: 12px; background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
     .screenshot-tip-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
     .screenshot-tip-text { font-size: 13px; font-weight: 700; color: #166534; line-height: 1.6; }
@@ -298,7 +310,6 @@
     .instruction-tip, .secondary-box { gap: 10px; }
     .reset-link { flex: none; }
     .nav-btns .btn { padding-inline: 8px; }
-    .result-badge { overflow-wrap: anywhere; }
     html:lang(en) .hero-subtitle { letter-spacing: 0; }
     html:lang(en) .hook-copy h2 { text-wrap: balance; }
     html:lang(en) .result-name { font-size: clamp(20px, 5vw, 26px); }
@@ -308,8 +319,6 @@
       .language-switch { top: 12px; right: 12px; padding: 8px 10px; font-size: 13px; gap: 4px; }
       html:lang(en) .hook-copy p { text-wrap: pretty; font-size: 13px; }
       html:lang(en) .hook-copy h2 { font-size: clamp(14px, 3.85vw, 16px); }
-      html:lang(en) .home-actions .btn { font-size: clamp(12px, 3.4vw, 16px); }
-      html:lang(en) .hook-lead { display: none; }
       html:lang(en) .hero-subtitle { font-size: clamp(12px, 3.2vw, 15px); }
     }
   </style>
@@ -318,6 +327,9 @@
   <div class="frame-deco" aria-hidden="true">
     <svg class="ribbon-top" viewBox="0 0 700 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
+        <symbol id="calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>
+        </symbol>
         <linearGradient id="top-gold" x2=".5" spreadMethod="reflect">
           <stop stop-color="#ffbc15"/>
           <stop offset=".19" stop-color="#fff2a3"/>
@@ -411,35 +423,15 @@
           <div class="hook-copy">
             <h2 data-i18n="hook">✨ 1 分鐘測出你的職場天賦原型</h2>
             <p data-i18n="intro"><span class="hook-lead">你不是不夠好，只是還沒找到對的位置！<br></span><span class="hook-coach">和資深職涯教練</span> <b>Edward Chen, DTM（陳世明）</b><br>一起在工作坊解鎖你的專屬天賦光譜。</p>
-            <button type="button" class="agenda-open" aria-haspopup="dialog" aria-controls="agenda">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>
-              </svg>
-              <span data-i18n="schedule">查看工作坊流程</span>
-            </button>
           </div>
         </div>
         <div class="home-actions">
-          <button type="button" class="btn btn-primary" onclick="goToView('view-info')" data-i18n="quiz">✨ 做心理測驗</button>
-          <a href="https://www.accupass.com/event/2611210026082613897810" target="_blank" rel="noopener noreferrer" class="btn btn-accupass" data-i18n="register">🎉 報名 12/27 工作坊</a>
+          <button type="button" class="btn btn-primary" onclick="startQuiz()" data-i18n="quiz">✨ 做心理測驗</button>
+          <button type="button" class="btn btn-agenda" aria-haspopup="dialog" aria-controls="agenda">
+            <svg width="1.15em" height="1.15em" aria-hidden="true"><use href="#calendar"/></svg>
+            <span data-i18n="schedule">查看活動流程</span>
+          </button>
         </div>
-      </div>
-
-      <div id="view-info" class="view">
-        <h2 class="section-title" data-i18n="info">開啟你的天賦探索 ✨</h2>
-        <p class="section-desc" data-i18n="infoHelp">請先填寫你的英文名與信箱，完成 6 題直覺排序即可揭曉你的專屬天賦原型！</p>
-        <div class="form-group">
-          <label for="user-name" data-i18n="name">英文名字 *</label>
-          <input type="text" id="user-name" data-i18n-placeholder="example" class="form-input" placeholder="例如：Dora / Alex" />
-          <div id="err-name" class="error-msg" data-i18n="nameError">請輸入你的英文名字</div>
-        </div>
-        <div class="form-group">
-          <label for="user-email" data-i18n="email">電子信箱 *</label>
-          <input type="email" id="user-email" class="form-input" placeholder="example@email.com" />
-          <div id="err-email" class="error-msg" data-i18n="emailError">請輸入有效的電子信箱</div>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="startQuiz()" data-i18n="start">開始心理測驗 ➔</button>
-        <button type="button" class="btn btn-secondary" onclick="goToView('view-home')" data-i18n="back">← 返回首頁</button>
       </div>
 
       <div class="progress-wrap">
@@ -455,13 +447,13 @@
         </div>
         <div id="options-container" class="options-list"></div>
         <div class="nav-btns">
-          <button type="button" id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()" data-i18n="previous">上一題</button>
+          <button type="button" id="btn-prev" class="btn btn-secondary" onclick="prevQuestion()"></button>
           <button type="button" id="btn-next" class="btn btn-primary" style="margin-bottom:0;" onclick="nextQuestion()" disabled></button>
         </div>
       </div>
 
       <div id="view-result" class="view">
-        <div style="text-align:center;"><span class="result-badge" id="res-greeting"></span></div>
+        <div style="text-align:center;"><span class="result-badge" data-i18n="greeting">你的主天賦原型是</span></div>
         <div id="res-hero-box" class="result-card-hero">
           <div id="res-visual-container" class="archetype-crop-frame">
             <img data-src="./results.webp" alt="">
@@ -471,26 +463,25 @@
         </div>
         <div id="res-traits" class="traits-box"></div>
         <div class="secondary-box">
-          <span style="color:#64748B; font-weight:700;" data-i18n="secondary">✨ 隱藏次要潛力</span>
+          <span style="color:#64748B; font-weight:700;" data-i18n="secondary">✨ 次要天賦原型</span>
           <strong id="res-secondary" style="color:#0F172A;"></strong>
-        </div>
-        <div class="workshop-cta-box">
-          <h3 data-i18n="workshopTitle">想解鎖更多潛能、精準定位職場方向嗎？</h3>
-          <p data-i18n="workshopBody">每個天賦都有專屬的舞台與發揮策略！<br>歡迎報名 <b>Premium & BID Toastmasters 發現天賦工作坊</b> <br>與資深職涯教練 Edward Chen, DTM（陳世明） <br> 一起找到最適合你的人生定位！</p>
-          <a href="https://www.accupass.com/event/2611210026082613897810" target="_blank" rel="noopener noreferrer" class="btn btn-accupass" data-i18n="register">🎉 報名 12/27 工作坊</a>
         </div>
         <div class="screenshot-tip">
           <div class="screenshot-tip-icon">📸</div>
-          <div class="screenshot-tip-text" data-i18n="screenshot">截圖保存測驗結果！<br>活動當天出示截圖至報到處，即可領取你的專屬入場券 🎟️</div>
+          <div class="screenshot-tip-text" data-i18n="screenshot">截圖保存測驗結果，報到時出示截圖即可領取對應顏色的入場券。</div>
         </div>
-        <button type="button" class="btn btn-secondary" onclick="restartQuiz()" data-i18n="restart">🔄 重新測驗</button>
+        <button type="button" class="btn btn-agenda" aria-haspopup="dialog" aria-controls="agenda">
+          <svg width="1.15em" height="1.15em" aria-hidden="true"><use href="#calendar"/></svg>
+          <span data-i18n="schedule">查看活動流程</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="startQuiz()" data-i18n="restart">🔄 重新測驗</button>
       </div>
     </div>
   </div>
 
   <dialog id="agenda" aria-labelledby="agenda-title">
     <header class="agenda-header">
-      <h2 id="agenda-title" data-i18n="agenda">🎤 活動流程</h2>
+      <h2 id="agenda-title" data-i18n="agenda">🎤 12/27 活動流程</h2>
       <button type="button" class="language-switch" lang="en" aria-label="Switch to English"><span>English</span></button>
       <button type="button" class="dialog-close" data-i18n-aria="close" aria-label="關閉活動流程" autofocus>×</button>
     </header>
@@ -510,7 +501,7 @@
         </li>
         <li>
           <div class="agenda-time">14:30 – 15:10 <small data-minutes="40">40 分鐘</small></div>
-          <div><strong data-i18n="agenda3">主題工作坊：解鎖天賦，拿回職場主導權</strong></div>
+          <div><strong data-i18n="agenda3">主題工作坊：解鎖天賦，拿回職場主導權</strong><span class="agenda-coach" data-i18n="coach">職涯教練 Edward Chen, DTM（陳世明）</span></div>
         </li>
         <li>
           <div class="agenda-time">15:10 – 15:30 <small data-minutes="20">20 分鐘</small></div>
@@ -535,51 +526,39 @@
 
   <script>
     const agenda = document.getElementById('agenda');
-    document.querySelector('.agenda-open').addEventListener('click', () => {
-      agenda.showModal();
-      agenda.querySelector('.agenda-content').scrollTop = 0;
+    document.querySelectorAll('.btn-agenda').forEach(button => {
+      button.addEventListener('click', () => {
+        agenda.showModal();
+        agenda.querySelector('.agenda-content').scrollTop = 0;
+      });
     });
     agenda.querySelector('.dialog-close').addEventListener('click', () => agenda.close());
     agenda.addEventListener('click', event => {
       if (event.target === agenda) agenda.close();
     });
 
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGdArWlI0eoQXkCNcze0dnEx-xg1YHwmgAd1-Q2gZg8aYkAYXPZ7uqNFq7F-W4FLwc/exec";
-    const ACCUPASS_URL = "https://www.accupass.com/event/2611210026082613897810";
-    document.querySelectorAll('.btn-accupass').forEach(el => { el.href = ACCUPASS_URL; });
-
     const MESSAGES = {
       roles: {"zh": "四大職場天賦原型", "en": "Four workplace talent types"},
-      example: {"zh": "例如：Dora / Alex", "en": "e.g. Dora or Alex"},
       close: {"zh": "關閉活動流程", "en": "Close agenda"},
       host: {"zh": "Premium + BID 主辦", "en": "By Premium + BID"},
       subtitle: {"zh": "找到天賦・找到定位・活出你的志業", "en": "Find your strengths. Find your calling."},
       hook: {"zh": "✨ 1 分鐘測出你的職場天賦原型", "en": "✨ Find your talent type in 1 minute"},
       intro: {"zh": "<span class=\"hook-lead\">你不是不夠好，只是還沒找到對的位置！<br></span><span class=\"hook-coach\">和資深職涯教練</span> <b>Edward Chen, DTM（陳世明）</b><br>一起在工作坊解鎖你的專屬天賦光譜。", "en": "<span class=\"hook-lead\">Your strengths may shine in a different role.<br></span>Explore your strengths with career coach <b>Edward Chen, DTM</b> at our workshop."},
-      schedule: {"zh": "查看工作坊流程", "en": "View workshop agenda"},
+      schedule: {"zh": "查看活動流程", "en": "View agenda"},
       quiz: {"zh": "✨ 做心理測驗", "en": "✨ Take the quiz"},
-      register: {"zh": "🎉 報名 12/27 工作坊", "en": "🎉 Register Workshop for Dec 27"},
-      info: {"zh": "開啟你的天賦探索 ✨", "en": "Discover your strengths ✨"},
-      infoHelp: {"zh": "請先填寫你的英文名與信箱，完成 6 題直覺排序即可揭曉你的專屬天賦原型！", "en": "Enter your name and email, then rank the answers to six questions to discover your talent type."},
-      name: {"zh": "英文名字 *", "en": "Name in English *"},
-      email: {"zh": "電子信箱 *", "en": "Email address *"},
-      nameError: {"zh": "請輸入你的英文名字", "en": "Please enter your name in English."},
-      emailError: {"zh": "請輸入有效的電子信箱", "en": "Please enter a valid email address."},
-      start: {"zh": "開始心理測驗 ➔", "en": "Start the quiz ➔"},
-      back: {"zh": "← 返回首頁", "en": "← Back to home"},
+      back: {"zh": "回首頁", "en": "Home"},
       rank: {"zh": "請依「最像你 (1)」到「最不像你 (4)」依序點擊", "en": "Tap in order from most like you (1) to least like you (4)."},
       reset: {"zh": "重新排序", "en": "Reset"},
       previous: {"zh": "上一題", "en": "Back"},
-      secondary: {"zh": "✨ 隱藏次要潛力", "en": "✨ Secondary talent"},
-      workshopTitle: {"zh": "想解鎖更多潛能、精準定位職場方向嗎？", "en": "How can you put your strengths to work?"},
-      workshopBody: {"zh": "每個天賦都有專屬的舞台與發揮策略！<br>歡迎報名 <b>Premium & BID Toastmasters 發現天賦工作坊</b> <br>與資深職涯教練 Edward Chen, DTM（陳世明） <br> 一起找到最適合你的人生定位！", "en": "Join career coach <b>Edward Chen, DTM</b> at the <b>Premium & BID Toastmasters Discover Your Talent workshop</b> to explore where your strengths can take you."},
-      screenshot: {"zh": "截圖保存測驗結果！<br>活動當天出示截圖至報到處，即可領取你的專屬入場券 🎟️", "en": "Save a screenshot of your result!<br>Show it at check-in to collect your talent ticket. 🎟️"},
+      secondary: {"zh": "✨ 次要天賦原型", "en": "✨ Secondary talent"},
+      screenshot: {"zh": "截圖保存測驗結果，報到時出示截圖即可領取對應顏色的入場券。", "en": "Take a screenshot of your result and show it at check-in to collect your color-coded ticket."},
       restart: {"zh": "🔄 重新測驗", "en": "🔄 Retake the quiz"},
-      agenda: {"zh": "🎤 活動流程", "en": "🎤 Agenda Highlights"},
+      agenda: {"zh": "🎤 12/27 活動流程", "en": "🎤 Dec 27 Agenda"},
       note: {"zh": "16:00 正式流程結束後，現場開放自由交流、集點兌換與大合照。請於 <b>16:15 前</b>離場，以便準時清場。", "en": "The program ends at 16:00. Stay for networking, stamp redemption and a group photo. Please leave by <b>16:15</b> so we can clear the venue on time."},
       agenda0: {"zh": "報到 & 領取入場門票", "en": "Check-in & Claim Your Talent Ticket"},
       agenda1: {"zh": "開場與 Toastmasters 介紹", "en": "Opening & Introduction to Toastmasters"},
       agenda2: {"zh": "互動破冰", "en": "Icebreaker"},
+      coach: {"zh": "職涯教練 Edward Chen, DTM（陳世明）", "en": "Career coach Edward Chen, DTM"},
       agenda3: {"zh": "主題工作坊：解鎖天賦，拿回職場主導權", "en": "Workshop: Unlock Your Talent, Reclaim Your Career Ownership"},
       agenda4: {"zh": "探索集點 ＆ 茶敘交流", "en": "5-Station Stamp Rally & Networking Break"},
       agenda5: {"zh": "即席演講小組挑戰", "en": "Table Topics (Impromptu Challenge)"},
@@ -588,9 +567,8 @@
       completed: {"zh": "測驗完成", "en": "Quiz complete"},
       next: {"zh": "下一題 ➔", "en": "Next ➔"},
       results: {"zh": "看測驗結果 💡", "en": "See results 💡"},
-      traits: {"zh": "你的天賦光譜", "en": "Your strengths"},
-      unlock: {"zh": "🔒 完整分析・工作坊現場解鎖", "en": "🔒 Get your full profile at the workshop"},
-      greeting: {"zh": "Hi {name}！你的主天賦原型是", "en": "Hi {name}! Your talent type is"},
+      traits: {"zh": "你的優勢與盲點", "en": "Your strengths and blind spots"},
+      greeting: {"zh": "你的主天賦原型是", "en": "Your talent type is"},
       ticket: {"zh": "報到領取：", "en": "Collect at check-in: "},
     };
 
@@ -660,9 +638,8 @@
         keywords: ["#Visionary", "#Persuasive", "#GameChanger"] }
     };
 
-    let userData = { name: "", email: "" };
     let currentQIndex = 0;
-    let userAnswers = [[], [], [], [], [], []];
+    let userAnswers = [];
     let currentResult = null;
     let locale = 'zh';
     const languageKey = 'open-house.language';
@@ -677,15 +654,11 @@
         button.setAttribute('aria-label', english ? '切換至繁體中文' : 'Switch to English');
         button.querySelector('span').textContent = english ? '繁中' : 'English';
       });
-      // Only fixed translations contain markup. Names are inserted via textContent.
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.innerHTML = t(el.dataset.i18n);
       });
       document.querySelectorAll('[data-i18n-aria]').forEach(el => {
         el.setAttribute('aria-label', t(el.dataset.i18nAria));
-      });
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        el.placeholder = t(el.dataset.i18nPlaceholder);
       });
       document.querySelectorAll('[data-minutes]').forEach(el => {
         el.textContent = el.dataset.minutes + (english ? ' mins' : ' 分鐘');
@@ -711,16 +684,9 @@
     }
 
     function startQuiz() {
-      const nameInput = document.getElementById('user-name').value.trim();
-      const emailInput = document.getElementById('user-email').value.trim();
-      const errName = document.getElementById('err-name');
-      const errEmail = document.getElementById('err-email');
-      let valid = true;
-      if (!nameInput) { errName.style.display = 'block'; valid = false; } else { errName.style.display = 'none'; }
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailInput || !emailRegex.test(emailInput)) { errEmail.style.display = 'block'; valid = false; } else { errEmail.style.display = 'none'; }
-      if (!valid) return;
-      userData.name = nameInput; userData.email = emailInput; currentQIndex = 0;
+      currentQIndex = 0;
+      userAnswers = QUESTIONS.map(() => []);
+      currentResult = null;
       // Load the result artwork while the visitor answers the questions.
       const resultImage = document.querySelector('#res-visual-container img');
       if (!resultImage.src) resultImage.src = resultImage.dataset.src;
@@ -752,7 +718,7 @@
         card.innerHTML = `<div class="option-text"><div class="option-title">(${opt.key}) ${opt.title[locale]}</div><div class="option-desc">${opt[locale]}</div></div><div class="rank-circle ${rankNum ? 'rank-' + rankNum : ''}">${rankNum ? rankNum : ''}</div>`;
         container.appendChild(card);
       });
-      document.getElementById('btn-prev').style.visibility = currentQIndex === 0 ? 'hidden' : 'visible';
+      document.getElementById('btn-prev').textContent = currentQIndex === 0 ? t('back') : t('previous');
       const nextBtn = document.getElementById('btn-next');
       nextBtn.disabled = currentRanking.length < 4;
       nextBtn.textContent = currentQIndex === QUESTIONS.length - 1 ? t('results') : t('next');
@@ -766,7 +732,11 @@
     }
 
     function resetCurrentQuestion() { userAnswers[currentQIndex] = []; renderQuestion(); }
-    function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
+    function prevQuestion() {
+      if (currentQIndex === 0) return goToView('view-home');
+      currentQIndex--;
+      renderQuestion();
+    }
     function nextQuestion() {
       if (userAnswers[currentQIndex].length < 4) return;
       if (currentQIndex < QUESTIONS.length - 1) {
@@ -792,20 +762,12 @@
       currentResult = { primaryKey, secondaryKey };
       renderResult();
       goToView('view-result');
-      // Keep the sheet's existing category names regardless of the display language.
-      sendToGoogleSheet({
-        timestamp: new Date().toISOString(), name: userData.name, email: userData.email,
-        primaryKey, primaryType: ARCHETYPES[primaryKey].zh,
-        secondaryKey, secondaryType: ARCHETYPES[secondaryKey].zh,
-        scoreA: scores.A, scoreB: scores.B, scoreC: scores.C, scoreD: scores.D
-      });
     }
 
     function renderResult() {
       updateProgress(QUESTIONS.length);
       const primary = ARCHETYPES[currentResult.primaryKey];
       const secondary = ARCHETYPES[currentResult.secondaryKey];
-      document.getElementById('res-greeting').textContent = t('greeting').replace('{name}', () => userData.name);
       const heroBox = document.getElementById('res-hero-box');
       heroBox.style.background = primary.bg; heroBox.style.borderColor = primary.border; heroBox.style.color = primary.color;
       const visual = document.getElementById('res-visual-container');
@@ -814,18 +776,9 @@
       document.getElementById('res-name').textContent = primary[locale];
       document.getElementById('res-ticket').textContent = t('ticket') + primary.ticket[locale];
       document.getElementById('res-secondary').textContent = `${secondary.icon} ${secondary[locale]}`;
-      const traits = primary.traits[locale];
-      const visibleTraits = traits.slice(0, 3).map(text => `<div class="trait-row">${text}</div>`).join('');
-      const peekTrait = `<div class="traits-peek-wrap"><div class="trait-row">${traits[3]}</div></div>`;
-      document.getElementById('res-traits').innerHTML = `<div class="traits-label">${t('traits')}</div>${visibleTraits}${peekTrait}<div class="traits-lock-cta">${t('unlock')}</div>`;
+      const traits = primary.traits[locale].map(text => `<div class="trait-row">${text}</div>`).join('');
+      document.getElementById('res-traits').innerHTML = `<div class="traits-label">${t('traits')}</div>${traits}`;
     }
-
-    function sendToGoogleSheet(payload) {
-      if (!GOOGLE_SCRIPT_URL) { console.log("尚未設定 GOOGLE_SCRIPT_URL，測驗資料預覽：", payload); return; }
-      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(err => console.error("傳送至 Google Sheet 失敗：", err));
-    }
-
-    function restartQuiz() { currentResult = null; userAnswers = [[], [], [], [], [], []]; currentQIndex = 0; goToView('view-home'); }
   </script>
 </body>
 </html>
